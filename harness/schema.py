@@ -47,6 +47,7 @@ class Frame:
     wall_ts: float
     image: np.ndarray = field(repr=False)
     source_id: str = ""
+    meta: dict = field(default_factory=dict)   # stage timestamps / gate output (bbox, score) added by the pipeline
 
 
 def normalize_value(attr: str, value: Any) -> str:

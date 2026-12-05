@@ -160,7 +160,7 @@ def test_llama_pipeline_sends_extra_and_flags_truncation():
         srv.shutdown()
     b = seen[0]
     assert b["max_tokens"] == 2048 and b["cache_prompt"] is False and b["temperature"] == 0
-    assert b["messages"][0]["content"][0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    assert b["messages"][-1]["content"][0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     m = metrics("fake_llama")
     assert m["vlm"]["calls"] == len(seen) == 6 and m["vlm"]["truncated_calls"] == 3, m["vlm"]
     assert m["records"]["n_invalid_outputs"] == 3                     # truncated -> no JSON -> invalid record

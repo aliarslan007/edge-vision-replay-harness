@@ -5,3 +5,4 @@ from .sources import open_source, VideoFileSource, ImageSequenceSource, CameraSo
 from .replay import run_replay, PipelineContext
 from .pipelines import QueuedVLMPipeline, StubVLM, LlamaServerVLM
 from .scoring import score, build_visits, summary_line
+from .gates import Mog2Gate, load_gate

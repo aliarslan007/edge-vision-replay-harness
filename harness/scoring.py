@@ -170,6 +170,18 @@ def score(events: list[dict], gt: dict, labels: Optional[dict] = None,
         area = sum(q[i]["length"] * (q[i + 1]["wall_ts"] - q[i]["wall_ts"]) for i in range(len(q) - 1))
         q_avg = area / (q[-1]["wall_ts"] - q[0]["wall_ts"]) if q[-1]["wall_ts"] > q[0]["wall_ts"] else None
 
+    stage_names = ("gate_ms", "queue_wait_s", "prep_ms", "http_s", "encode_prefill_ms", "decode_ms",
+                   "server_other_ms", "post_s", "total_s")
+    stages = {}
+    for k in stage_names:
+        v = [e[k] for e in by["stages"] if isinstance(e.get(k), (int, float))]
+        if v:
+            stages[k] = {"n": len(v), "mean": float(np.mean(v)), "median": float(median(v)), "p90": _pct(v, 90), "max": max(v)}
+    gate_ev = by["gate"]
+    gate = {"checked": len(gate_ev), "passed": sum(1 for g in gate_ev if g.get("passed")),
+            "pass_rate": (sum(1 for g in gate_ev if g.get("passed")) / len(gate_ev)) if gate_ev else None,
+            "median_gate_ms": median([g["gate_ms"] for g in gate_ev if "gate_ms" in g]) if any("gate_ms" in g for g in gate_ev) else None}
+
     res = {
         "run": {"speed": speed, "sample_fps": fps, "scored_stream_s": media_end, "run_wall_s": run_wall,
                 "pipeline": rs.get("pipeline"), "source": rs.get("source"), "meta": rs.get("meta"),
@@ -205,6 +217,8 @@ def score(events: list[dict], gt: dict, labels: Optional[dict] = None,
                 "failed_calls": sum(1 for _, _, e in calls if e.get("error")),
                 "mean_call_wall_s": busy / len(calls) if calls else None,
                 "per_call_means": {k: float(np.mean(v)) for k, v in numeric.items()}},
+        "gate": gate,
+        "stages": stages,
         "queue": {"max_length": max((l for _, l in q_series), default=0), "time_avg_length": q_avg},
         "_detail": {"ttp": ttp, "queue_series": q_series,
                     "duplicates": [{"visit_id": vid, "record_id": r["record_id"], "frame_media_ts": r["frame_media_ts"]} for vid, r in dups],

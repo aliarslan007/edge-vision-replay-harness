@@ -15,7 +15,7 @@ Examples
 import argparse, json, sys
 from pathlib import Path
 
-from harness import EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
+from harness import load_gate, EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
 from harness.schema import ATTRS
 from harness.plots import plot_queue, plot_ttp
 
@@ -62,9 +62,19 @@ def main(argv=None):
     ap.add_argument("--capacity", default="0", help="queue capacity: 'none' (unbounded), 0 (no queue) or N")
     ap.add_argument("--drop-policy", choices=["reject_new", "drop_oldest"], default="reject_new")
     ap.add_argument("--service-s", type=float, default=2.0, help="stub: wall seconds per VLM call")
+    ap.add_argument("--gate", choices=["off", "on"], default="off",
+                    help="on = frames must pass a gate before reaching the queue (default: built-in MOG2 change gate)")
+    ap.add_argument("--gate-spec", default=None, help="module:factory returning P1's gate callable (see harness/gates.py)")
+    ap.add_argument("--crop", choices=["off", "on"], default="off", help="on = crop to the gate's bbox before the VLM")
+    ap.add_argument("--res", type=int, default=None, help="resize long side of the image sent to the VLM to N px (after crop)")
+    ap.add_argument("--layout", choices=["system", "user"], default="system",
+                    help="llama: system = instructions in the SYSTEM message, user = image + 'Return the JSON.' (cacheable); user = old single message")
+    ap.add_argument("--cache-prompt", choices=["on", "off"], default="on", help="llama: send cache_prompt")
+    ap.add_argument("--thinking", choices=["default", "on", "off"], default="default",
+                    help="llama: off sends chat_template_kwargs.enable_thinking=false")
     ap.add_argument("--oracle-gate", action="store_true", help="stub: perfect gating (one VLM call per visit)")
     ap.add_argument("--llama-url", default="http://127.0.0.1:8080")
-    ap.add_argument("--resize", type=int, default=None, help="llama: resize long side to N px before sending")
+    ap.add_argument("--resize", type=int, default=None, help="deprecated alias of --res")
     ap.add_argument("--max-tokens", type=int, default=2048,
                     help="llama: output token limit; must cover thinking + JSON (thinking reached ~570 tokens on the Pi)")
     ap.add_argument("--extra", default=None,
@@ -88,12 +98,17 @@ def main(argv=None):
             ap.error("--extra must be a JSON object, e.g. '{\"cache_prompt\": false}'")
     gt = json.loads(Path(a.gt).read_text()) if a.gt else None
     labels = json.loads(Path(a.labels).read_text()) if a.labels else None
+    res = a.res if a.res else a.resize
+    if a.crop == "on" and a.gate == "off":
+        ap.error("--crop on needs --gate on (the gate supplies the bbox); without a bbox the full frame is sent")
+    gate = load_gate(a.gate_spec) if a.gate == "on" else (oracle_gate(gt) if (a.oracle_gate and gt) else None)
+    common = dict(capacity=cap, drop_policy=a.drop_policy, gate=gate, crop=(a.crop == "on"), res=res)
     if a.pipeline == "stub":
-        pipe = StubVLM(service_s=a.service_s, oracle=oracle_from_gt(gt, labels) if gt else None,
-                       capacity=cap, drop_policy=a.drop_policy, gate=oracle_gate(gt) if (a.oracle_gate and gt) else None)
+        pipe = StubVLM(service_s=a.service_s, oracle=oracle_from_gt(gt, labels) if gt else None, **common)
     else:
-        pipe = LlamaServerVLM(url=a.llama_url, resize_long_side=a.resize, max_tokens=a.max_tokens, extra=extra,
-                              capacity=cap, drop_policy=a.drop_policy)
+        pipe = LlamaServerVLM(url=a.llama_url, max_tokens=a.max_tokens, extra=extra, layout=a.layout,
+                              cache_prompt=(a.cache_prompt == "on"),
+                              thinking={"default": None, "on": True, "off": False}[a.thinking], **common)
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     src = open_source(a.source, a.native_fps)
