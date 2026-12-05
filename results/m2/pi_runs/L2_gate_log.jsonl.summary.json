@@ -1,0 +1,41 @@
+{
+ "describe": {
+  "gate": "mog2+yolo+iou",
+  "config": {
+   "conf": 0.35,
+   "motion_thr": 0.003,
+   "min_box_area": 0.01,
+   "iou_match": 0.2,
+   "center_match": 0.75,
+   "min_hits": 2,
+   "max_lost_s": 1.5,
+   "settle_s": 0.0,
+   "visit_window_s": 3.0,
+   "reid_thr": null,
+   "reid_window_s": 30.0,
+   "always_detect": false
+  },
+  "crop": false,
+  "res": 256,
+  "detector": {
+   "detector": "yolo_onnx",
+   "onnx": "models/yolo11n_320.onnx",
+   "imgsz": [
+    320,
+    320
+   ],
+   "conf": 0.35,
+   "iou": 0.5,
+   "ort": "1.32.0"
+  }
+ },
+ "stats": {
+  "frames": 1096,
+  "passed": 14,
+  "detector_ran_frac": 0.2755474452554745,
+  "mean_total_ms": 29.24851277372263,
+  "max_total_ms": 122.44,
+  "mean_det_ms": 85.59029801324503,
+  "mean_motion_ms": 5.618905109489051
+ }
+}
