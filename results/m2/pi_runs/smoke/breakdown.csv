@@ -1,0 +1,2 @@
+gate_ms,queue_wait_s,prep_ms,encode_prefill_ms,encode_ms,prefill_ms,decode_ms,post_s,visit_id,subject_id,start_s,ttp_media_s,capture_delay_s,pipeline_delay_media_s,pipeline_delay_wall_s
+86.967,0.0003,0.012,,,,,0.00022,2,0006,42.733,1.6046923729999847,0.5336666666666687,1.071025706333316,1.087638669999933
