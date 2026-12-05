@@ -65,6 +65,11 @@ def main(argv=None):
     ap.add_argument("--gate", choices=["off", "on"], default="off",
                     help="on = frames must pass a gate before reaching the queue (default: built-in MOG2 change gate)")
     ap.add_argument("--gate-spec", default=None, help="module:factory returning P1's gate callable (see harness/gates.py)")
+    ap.add_argument("--gate-threshold", type=float, default=None,
+                    help="gate sensitivity, passed to the gate factory as threshold= (built-in MOG2: min foreground fraction, default 0.01)")
+    ap.add_argument("--crop-pad", type=float, default=0.15, help="padding added around the gate's bbox when cropping (fraction of box size)")
+    ap.add_argument("--prompt-file", default=None, help="llama: text file with the instructions (system message); default = built-in prompt")
+    ap.add_argument("--timeout", type=float, default=3600, help="llama: HTTP timeout per call in seconds")
     ap.add_argument("--crop", choices=["off", "on"], default="off", help="on = crop to the gate's bbox before the VLM")
     ap.add_argument("--res", type=int, default=None, help="resize long side of the image sent to the VLM to N px (after crop)")
     ap.add_argument("--layout", choices=["system", "user"], default="system",
@@ -101,12 +106,13 @@ def main(argv=None):
     res = a.res if a.res else a.resize
     if a.crop == "on" and a.gate == "off":
         ap.error("--crop on needs --gate on (the gate supplies the bbox); without a bbox the full frame is sent")
-    gate = load_gate(a.gate_spec) if a.gate == "on" else (oracle_gate(gt) if (a.oracle_gate and gt) else None)
-    common = dict(capacity=cap, drop_policy=a.drop_policy, gate=gate, crop=(a.crop == "on"), res=res)
+    gate = load_gate(a.gate_spec, a.gate_threshold) if a.gate == "on" else (oracle_gate(gt) if (a.oracle_gate and gt) else None)
+    common = dict(capacity=cap, drop_policy=a.drop_policy, gate=gate, crop=(a.crop == "on"), res=res, crop_margin=a.crop_pad)
     if a.pipeline == "stub":
         pipe = StubVLM(service_s=a.service_s, oracle=oracle_from_gt(gt, labels) if gt else None, **common)
     else:
-        pipe = LlamaServerVLM(url=a.llama_url, max_tokens=a.max_tokens, extra=extra, layout=a.layout,
+        prompt = Path(a.prompt_file).read_text().strip() if a.prompt_file else None
+        pipe = LlamaServerVLM(url=a.llama_url, prompt=prompt, timeout_s=a.timeout, max_tokens=a.max_tokens, extra=extra, layout=a.layout,
                               cache_prompt=(a.cache_prompt == "on"),
                               thinking={"default": None, "on": True, "off": False}[a.thinking], **common)
 
@@ -126,6 +132,11 @@ def main(argv=None):
         res = score(read_log(out / "events.jsonl"), gt, labels)
         (out / "metrics.json").write_text(json.dumps({k: v for k, v in res.items() if k != "_detail"}, indent=2))
         plot_queue(res, out / "queue_length.png"); plot_ttp(res, out / "time_to_post.png")
+        import csv
+        rows = res["_detail"]["ttp"]
+        if rows:
+            with open(out / "breakdown.csv", "w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
         print(summary_line(res))
     return 0
 

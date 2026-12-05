@@ -215,7 +215,7 @@ class PersistentClient:
     """One keep-alive HTTP connection to llama-server (no new TCP connection per frame).
     Reconnects once if the server closed the socket. Used from the single worker thread only."""
 
-    def __init__(self, url: str, timeout: float = 600):
+    def __init__(self, url: str, timeout: float = 3600):
         u = urllib.parse.urlparse(url)
         self.host, self.port, self.timeout = u.hostname, u.port or 80, timeout
         self.base = u.path.rstrip("/")
@@ -275,14 +275,14 @@ class LlamaServerVLM(QueuedVLMPipeline):
     def __init__(self, url: str = "http://127.0.0.1:8080", prompt: Optional[str] = None,
                  max_tokens: int = 2048, resize_long_side: Optional[int] = None, jpeg_quality: int = 90,
                  extra: Optional[dict] = None, layout: str = "system", cache_prompt: bool = True,
-                 thinking: Optional[bool] = None, **kw):
+                 thinking: Optional[bool] = None, timeout_s: float = 3600, **kw):
         assert layout in ("system", "user")
         kw.setdefault("res", resize_long_side)
         super().__init__(jpeg_quality=jpeg_quality, **kw)
         self.url, self.prompt = url.rstrip("/"), prompt or self.INSTRUCTIONS
         self.max_tokens, self.extra = max_tokens, extra or {}
         self.layout, self.cache_prompt, self.thinking = layout, cache_prompt, thinking
-        self.client = PersistentClient(self.url)
+        self.client = PersistentClient(self.url, timeout=timeout_s)
 
     @property
     def resize(self):                         # old name, still read by older scripts

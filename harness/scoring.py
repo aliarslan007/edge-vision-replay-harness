@@ -98,13 +98,17 @@ def score(events: list[dict], gt: dict, labels: Optional[dict] = None,
 
     # ---------------- time-to-post ----------------
     ttp = []
+    stage_by_call = {e["call_id"]: e for e in by["stages"]}
     for v in detected:
         first = per_visit[v["visit_id"]][0]
-        ttp.append({"visit_id": v["visit_id"], "subject_id": v["subject_id"], "start_s": v["start_s"],
+        st = stage_by_call.get(first.get("call_id"), {})
+        ttp.append({**{k: st.get(k) for k in ("gate_ms", "queue_wait_s", "prep_ms", "encode_prefill_ms", "encode_ms",
+                                                "prefill_ms", "decode_ms", "post_s")},
+                    **{"visit_id": v["visit_id"], "subject_id": v["subject_id"], "start_s": v["start_s"],
                     "ttp_media_s": first["post_media_ts"] - v["start_s"],
                     "capture_delay_s": first["frame_media_ts"] - v["start_s"],
                     "pipeline_delay_media_s": first["post_media_ts"] - first["frame_media_ts"],
-                    "pipeline_delay_wall_s": first["post_wall_ts"] - first["frame_wall_ts"]})
+                    "pipeline_delay_wall_s": first["post_wall_ts"] - first["frame_wall_ts"]}})
     tt = [x["ttp_media_s"] for x in ttp]
     growth = None
     if len(ttp) >= 4:

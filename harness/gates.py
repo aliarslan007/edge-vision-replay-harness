@@ -48,9 +48,16 @@ class Mog2Gate:
         return True, {"score": frac, "bbox": bbox, "reason": "motion"}
 
 
-def load_gate(spec: str | None):
-    """spec 'package.module:factory' -> factory(); None -> the built-in Mog2Gate."""
+def load_gate(spec: str | None, threshold: float | None = None):
+    """spec 'package.module:factory' -> factory(threshold=X) (or factory() if it takes no argument);
+    None -> the built-in Mog2Gate(min_frac=threshold)."""
     if not spec:
-        return Mog2Gate()
+        return Mog2Gate(min_frac=threshold) if threshold is not None else Mog2Gate()
     mod, _, fn = spec.partition(":")
-    return getattr(importlib.import_module(mod), fn or "make_gate")()
+    factory = getattr(importlib.import_module(mod), fn or "make_gate")
+    if threshold is None:
+        return factory()
+    try:
+        return factory(threshold=threshold)
+    except TypeError:
+        return factory()

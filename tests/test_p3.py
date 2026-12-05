@@ -148,6 +148,35 @@ def test_layout_user_and_cache_off():
     assert b["messages"][0]["content"][1]["text"].startswith("You describe")
 
 
+def test_llama_drop_oldest_prompt_file_extra_breakdown():
+    """--pipeline llama with a SLOW server + capacity/drop_oldest; --prompt-file; thinking off through --extra;
+    metrics has max queue / drops / duty cycle; breakdown.csv has per-record stages."""
+    import time
+
+    class Slow(_Fake):
+        def do_POST(self):
+            time.sleep(0.4); super().do_POST()
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Slow)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    _Fake.seen, _Fake.conns = [], set()
+    pf = TMP / "prompt_v2.txt"; pf.write_text("MY CUSTOM PROMPT v2. JSON only.\n")
+    try:
+        ev, m = run("llama_q", "--pipeline", "llama", "--llama-url", f"http://127.0.0.1:{srv.server_address[1]}",
+                    "--prompt-file", str(pf), "--extra", '{"chat_template_kwargs":{"enable_thinking":false}}',
+                    "--sample-fps", "2", "--speed", "4", "--max-duration", "20", "--capacity", "1", "--drop-policy", "drop_oldest",
+                    "--gate", "on", "--gate-threshold", "0.02", "--crop", "on", "--crop-pad", "0.1", "--res", "128")
+    finally:
+        srv.shutdown()
+    b = _Fake.seen[0]
+    assert b["messages"][0] == {"role": "system", "content": "MY CUSTOM PROMPT v2. JSON only."}
+    assert b["messages"][1]["content"][1]["text"] == "Return the JSON." and b["cache_prompt"] is True
+    assert b["chat_template_kwargs"] == {"enable_thinking": False}
+    assert m["queue"]["max_length"] <= 1 and m["vlm"]["duty_cycle"] is not None and "dropped" in m["frames"]
+    assert (TMP / "llama_q" / "breakdown.csv").exists()
+    row = open(TMP / "llama_q" / "breakdown.csv").read().splitlines()
+    assert "queue_wait_s" in row[0] and "decode_ms" in row[0] and len(row) >= 2
+
+
 def test_reconnect_after_server_closes():
     class Closer(_Fake):
         def do_POST(self):
