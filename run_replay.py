@@ -15,7 +15,7 @@ Examples
 import argparse, json, sys
 from pathlib import Path
 
-from harness import load_gate, EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
+from harness import SinkHub, load_gate, EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
 from harness.schema import ATTRS
 from harness.plots import plot_queue, plot_ttp
 
@@ -86,6 +86,10 @@ def main(argv=None):
                     help='llama: JSON object merged into every request, e.g. \'{"cache_prompt": false}\'')
     ap.add_argument("--gt", default=None, help="stream ground truth (needed for scoring and for the stub oracle)")
     ap.add_argument("--labels", default=None, help="attribute labels from P4")
+    ap.add_argument("--sink", action="append", default=[], metavar="SPEC",
+                    help="where posted records go (repeatable): jsonl:PATH | webhook:URL | dashboard:PORT (live page at http://<host>:PORT/)")
+    ap.add_argument("--sink-linger", type=float, default=0.0,
+                    help="seconds to keep the dashboard up after the run ends (for the demo)")
     ap.add_argument("--out", required=True, help="run folder (events.jsonl, metrics.json, plots)")
     ap.add_argument("--tag", default="", help="free text stored with the run, e.g. 'baseline' or lineage step name")
     a = ap.parse_args(argv)
@@ -120,6 +124,13 @@ def main(argv=None):
     src = open_source(a.source, a.native_fps)
     log = EventLog(out / "events.jsonl")
     try:
+        hub = SinkHub(a.sink)
+    except ValueError as e:
+        ap.error(str(e))
+    hub.attach(log)
+    for d in hub.describe():
+        print("sink:", d)
+    try:
         info = run_replay(src, pipe, log, sample_fps=sample_fps, speed=a.speed, max_duration_s=a.max_duration,
                           drain_timeout_s=drain,
                           meta={"tag": a.tag, "argv": sys.argv[1:], "gt": a.gt, "labels": a.labels,
@@ -138,6 +149,9 @@ def main(argv=None):
             with open(out / "breakdown.csv", "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
         print(summary_line(res))
+    if a.sink:
+        print("sink stats:", hub.stats())
+    hub.finish(a.sink_linger)
     return 0
 
 

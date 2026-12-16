@@ -46,6 +46,28 @@ python score_run.py --log runs/baseline_1x/events.jsonl --gt streams/test_01.gt.
 ```
 Each run folder gets `events.jsonl` (everything that happened), `metrics.json`, `queue_length.png`, `time_to_post.png`.
 
+## Record sink and live dashboard (the spec's "log sink")
+
+Every record the VLM pipeline posts can also be sent somewhere while the run is going. Sinks only listen to the event
+log, so a slow or broken sink cannot slow the VLM or crash the run (`harness/sinks.py`, tests in `tests/test_sinks.py`).
+
+| `--sink` | what it does |
+|---|---|
+| `jsonl:PATH` | one JSON record per line, written as records arrive |
+| `webhook:URL` | HTTP POST of each record as JSON (background thread, 1 retry, failures counted in "sink stats") |
+| `dashboard:PORT` | live page at `http://<pi-or-laptop>:PORT/` (JSON at `/api/state`): records as they arrive with attributes, latency, per-record stages (gate, queue wait, encoder+prefill, decode, post), queue length, drops, the replay speed-up |
+
+`--sink` can be repeated. `--sink-linger 60` keeps the dashboard up for 60 s after the run ends (demo). Example:
+
+```bash
+python run_replay.py --source streams/demo.frames.txt --gt streams/demo.gt.json --labels streams/labels.json \
+    --pipeline llama --sample-fps 4 --speed 1 --gate on --gate-spec gating.chain:make_gate --crop on --res 224 \
+    --sink dashboard:8000 --sink jsonl:runs/demo/records.jsonl --sink-linger 60 --out runs/demo
+# on a laptop in the same network: open http://<pi-ip>:8000/
+```
+Posted record: `record_id, call_id, frame_id, stream_time_s, posted_at_stream_s, posted_at_utc, latency_since_frame_s,
+parse_ok, person{upper_color, lower_color, outerwear, bag, glasses} | null, speed, tag`.
+
 ## Settings that matter
 
 | Flag | Meaning |

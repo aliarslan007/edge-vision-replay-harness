@@ -21,6 +21,11 @@ class EventLog:
         self._lock = threading.Lock()
         self._n = 0
         self._flush_every = flush_every
+        self._listeners = []
+
+    def add_listener(self, fn):
+        """fn(event_dict) is called after every write (e.g. a record sink). Exceptions in fn are swallowed."""
+        self._listeners.append(fn)
 
     def write(self, ev: str, **fields) -> dict:
         fields = {"ev": ev, "wall_ts": fields.pop("wall_ts", None) or now(), **fields}
@@ -30,6 +35,11 @@ class EventLog:
             self._n += 1
             if self._n % self._flush_every == 0:
                 self._f.flush()
+        for fn in self._listeners:
+            try:
+                fn(fields)
+            except Exception:
+                pass
         return fields
 
     def close(self):
