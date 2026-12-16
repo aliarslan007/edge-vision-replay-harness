@@ -1,0 +1,188 @@
+{
+  "run": {
+    "speed": 1.0,
+    "sample_fps": 4.0,
+    "scored_stream_s": 60.0,
+    "run_wall_s": 59.837371646000065,
+    "pipeline": {
+      "name": "stub_vlm",
+      "capacity": 1,
+      "drop_policy": "drop_oldest",
+      "gated": true,
+      "crop": true,
+      "res": null,
+      "service_s": 1.0
+    },
+    "source": {
+      "type": "ImageSequenceSource",
+      "native_fps": 30.0,
+      "duration_s": 273.8333333333333,
+      "path": "streams/test_01.frames.txt",
+      "n_frames": 8215
+    },
+    "meta": {
+      "tag": "smoke",
+      "argv": [
+        "--source",
+        "streams/test_01.frames.txt",
+        "--gt",
+        "streams/test_01.gt.json",
+        "--labels",
+        "streams/labels.json",
+        "--pipeline",
+        "stub",
+        "--service-s",
+        "1",
+        "--sample-fps",
+        "4",
+        "--speed",
+        "1",
+        "--max-duration",
+        "60",
+        "--gate",
+        "on",
+        "--gate-spec",
+        "gating.chain:make_gate",
+        "--gate-threshold",
+        "0.35",
+        "--crop",
+        "on",
+        "--capacity",
+        "1",
+        "--drop-policy",
+        "drop_oldest",
+        "--out",
+        "runs/smoke",
+        "--tag",
+        "smoke"
+      ],
+      "gt": "streams/test_01.gt.json",
+      "labels": "streams/labels.json",
+      "interval_s": null,
+      "drain_timeout_s": "inf",
+      "max_tokens": 2048,
+      "extra": null
+    },
+    "warning": null
+  },
+  "entries": {
+    "n_entries": 14,
+    "n_visits": 4,
+    "n_repeat_passes_merged": 0,
+    "entry_recall": 0.25,
+    "missed_visits": [
+      0,
+      1,
+      3
+    ]
+  },
+  "records": {
+    "n_records": 1,
+    "n_valid": 1,
+    "n_invalid_outputs": 0,
+    "invalid_output_rate": 0.0,
+    "duplicates": 0,
+    "false_records": 0,
+    "duplicates_per_hour": 0.0,
+    "false_per_hour": 0.0,
+    "false_in_hard_negatives": {},
+    "meets_target_2_per_hour": true
+  },
+  "end_of_stream": {
+    "drain_timeout_s": Infinity,
+    "records_posted_after_stream_end": 0,
+    "frames_unfinished_at_end": 0,
+    "drain_wall_s": 0.00019946099996559497
+  },
+  "time_to_post": {
+    "n": 1,
+    "median_s": 1.6046923729999847,
+    "p90_s": 1.6046923729999847,
+    "max_s": 1.6046923729999847,
+    "mean_s": 1.6046923729999847,
+    "median_wall_s": 1.6046923729999847,
+    "median_capture_delay_s": 0.5336666666666687,
+    "median_pipeline_delay_media_s": 1.071025706333316,
+    "growth": null
+  },
+  "attributes": {
+    "attribute_accuracy": 1.0,
+    "n_labelled_attrs": 4,
+    "abstain_rate": 0.0,
+    "per_attribute_accuracy": {
+      "upper_color": 1.0,
+      "lower_color": null,
+      "outerwear": 1.0,
+      "bag": 1.0,
+      "glasses": 1.0
+    },
+    "hallucination_rate": 0.0,
+    "hallucinations": 0,
+    "absent_cases": 2,
+    "visits_without_labels": []
+  },
+  "frames": {
+    "offered": 240,
+    "dropped": 0,
+    "drops_by_reason": {},
+    "drop_rate": 0.0,
+    "late_frames": 0
+  },
+  "vlm": {
+    "calls": 4,
+    "duty_cycle": 0.06685671335411393,
+    "truncated_calls": 0,
+    "failed_calls": 0,
+    "mean_call_wall_s": 1.0001325010000528,
+    "per_call_means": {
+      "prep_ms": 0.013749999999999998
+    }
+  },
+  "gate": {
+    "checked": 240,
+    "passed": 4,
+    "pass_rate": 0.016666666666666666,
+    "median_gate_ms": 8.0545
+  },
+  "stages": {
+    "gate_ms": {
+      "n": 4,
+      "mean": 87.1795,
+      "median": 87.0855,
+      "p90": 87.4669,
+      "max": 87.58
+    },
+    "queue_wait_s": {
+      "n": 4,
+      "mean": 0.00015000000000000001,
+      "median": 0.0001,
+      "p90": 0.00024,
+      "max": 0.0003
+    },
+    "prep_ms": {
+      "n": 4,
+      "mean": 0.013749999999999998,
+      "median": 0.0135,
+      "p90": 0.0157,
+      "max": 0.016
+    },
+    "post_s": {
+      "n": 4,
+      "mean": 0.00018,
+      "median": 0.000175,
+      "p90": 0.000255,
+      "max": 0.00027
+    },
+    "total_s": {
+      "n": 4,
+      "mean": 1.0878,
+      "median": 1.0878,
+      "p90": 1.0880400000000001,
+      "max": 1.0881
+    }
+  },
+  "queue": {
+    "max_length": 1,
+    "time_avg_length": 8.719029011641253e-06
+  }
+}

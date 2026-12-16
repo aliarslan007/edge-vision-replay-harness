@@ -1,0 +1,7 @@
+long_side_px,crops,image_tokens,attr_accuracy,attrs_scored,hallucination_rate,invalid_outputs,crops_without_label
+512,42,144,0.807,192,0.171,0,0
+384,42,102,0.812,192,0.162,0,0
+256,42,58,0.74,192,0.229,0,0
+224,42,46,0.766,192,0.219,0,0
+192,42,36,0.74,192,0.219,0,0
+128,42,28,0.745,192,0.229,0,0
