@@ -1,0 +1,412 @@
+{
+  "run": {
+    "speed": 1.0,
+    "sample_fps": 4.0,
+    "scored_stream_s": 273.83,
+    "run_wall_s": 280.1276642170001,
+    "pipeline": {
+      "name": "llama_server",
+      "capacity": 1,
+      "drop_policy": "drop_oldest",
+      "gated": true,
+      "crop": true,
+      "res": 224,
+      "url": "http://127.0.0.1:8080",
+      "max_tokens": 2048,
+      "layout": "system",
+      "cache_prompt": true,
+      "thinking": false,
+      "resize_long_side": 224,
+      "prompt": "Describe every person visible in this image. Answer with JSON only, in the form {\"persons\": [{\"upper_color\": ..., \"lower_color\": ..., \"outerwear\": ..., \"bag\": ..., \"glasses\": ...}]}. Colours are the dominant colour of the garment, one of: black, white, grey, red, orange, yellow, green, blue, purple, pink, brown. outerwear, bag, glasses: \"yes\" or \"no\". Outerwear means a jacket, coat, hoodie, cardigan or blazer worn over another top. Bag means any bag or backpack carried or worn. Use \"unknown\" if you cannot tell. If nobody is visible answer {\"persons\": []}.",
+      "extra": {
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "persons",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "persons": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "upper_color": {
+                        "enum": [
+                          "black",
+                          "white",
+                          "grey",
+                          "red",
+                          "orange",
+                          "yellow",
+                          "green",
+                          "blue",
+                          "purple",
+                          "pink",
+                          "brown",
+                          "unknown"
+                        ]
+                      },
+                      "lower_color": {
+                        "enum": [
+                          "black",
+                          "white",
+                          "grey",
+                          "red",
+                          "orange",
+                          "yellow",
+                          "green",
+                          "blue",
+                          "purple",
+                          "pink",
+                          "brown",
+                          "unknown"
+                        ]
+                      },
+                      "outerwear": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "bag": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "glasses": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "upper_color",
+                      "lower_color",
+                      "outerwear",
+                      "bag",
+                      "glasses"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "persons"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "ImageSequenceSource",
+      "native_fps": 30.0,
+      "duration_s": 273.8333333333333,
+      "path": "streams/test_01.frames.txt",
+      "n_frames": 8215
+    },
+    "meta": {
+      "tag": "L9_enc_q8_0",
+      "argv": [
+        "--source",
+        "streams/test_01.frames.txt",
+        "--gt",
+        "streams/test_01.gt.json",
+        "--labels",
+        "streams/labels.json",
+        "--pipeline",
+        "llama",
+        "--speed",
+        "1",
+        "--prompt-file",
+        "prompts/prompt_v2.txt",
+        "--layout",
+        "system",
+        "--cache-prompt",
+        "on",
+        "--thinking",
+        "off",
+        "--capacity",
+        "1",
+        "--drop-policy",
+        "drop_oldest",
+        "--sample-fps",
+        "4",
+        "--gate",
+        "on",
+        "--gate-spec",
+        "gating.chain:make_gate",
+        "--gate-threshold",
+        "0.35",
+        "--crop",
+        "on",
+        "--res",
+        "224",
+        "--extra",
+        "{\"response_format\":{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"persons\",\"schema\":{\"type\":\"object\",\"properties\":{\"persons\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"upper_color\":{\"enum\":[\"black\",\"white\",\"grey\",\"red\",\"orange\",\"yellow\",\"green\",\"blue\",\"purple\",\"pink\",\"brown\",\"unknown\"]},\"lower_color\":{\"enum\":[\"black\",\"white\",\"grey\",\"red\",\"orange\",\"yellow\",\"green\",\"blue\",\"purple\",\"pink\",\"brown\",\"unknown\"]},\"outerwear\":{\"enum\":[\"yes\",\"no\",\"unknown\"]},\"bag\":{\"enum\":[\"yes\",\"no\",\"unknown\"]},\"glasses\":{\"enum\":[\"yes\",\"no\",\"unknown\"]}},\"required\":[\"upper_color\",\"lower_color\",\"outerwear\",\"bag\",\"glasses\"],\"additionalProperties\":false}}},\"required\":[\"persons\"],\"additionalProperties\":false}}}}",
+        "--out",
+        "runs/L9",
+        "--tag",
+        "L9_enc_q8_0"
+      ],
+      "gt": "streams/test_01.gt.json",
+      "labels": "streams/labels.json",
+      "interval_s": null,
+      "drain_timeout_s": "inf",
+      "max_tokens": 2048,
+      "extra": {
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "persons",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "persons": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "upper_color": {
+                        "enum": [
+                          "black",
+                          "white",
+                          "grey",
+                          "red",
+                          "orange",
+                          "yellow",
+                          "green",
+                          "blue",
+                          "purple",
+                          "pink",
+                          "brown",
+                          "unknown"
+                        ]
+                      },
+                      "lower_color": {
+                        "enum": [
+                          "black",
+                          "white",
+                          "grey",
+                          "red",
+                          "orange",
+                          "yellow",
+                          "green",
+                          "blue",
+                          "purple",
+                          "pink",
+                          "brown",
+                          "unknown"
+                        ]
+                      },
+                      "outerwear": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "bag": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      },
+                      "glasses": {
+                        "enum": [
+                          "yes",
+                          "no",
+                          "unknown"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "upper_color",
+                      "lower_color",
+                      "outerwear",
+                      "bag",
+                      "glasses"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "persons"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    },
+    "warning": null
+  },
+  "entries": {
+    "n_entries": 14,
+    "n_visits": 12,
+    "n_repeat_passes_merged": 2,
+    "entry_recall": 0.9166666666666666,
+    "missed_visits": [
+      1
+    ]
+  },
+  "records": {
+    "n_records": 11,
+    "n_valid": 11,
+    "n_invalid_outputs": 0,
+    "invalid_output_rate": 0.0,
+    "duplicates": 0,
+    "false_records": 0,
+    "duplicates_per_hour": 0.0,
+    "false_per_hour": 0.0,
+    "false_in_hard_negatives": {},
+    "meets_target_2_per_hour": true
+  },
+  "end_of_stream": {
+    "drain_timeout_s": Infinity,
+    "records_posted_after_stream_end": 1,
+    "frames_unfinished_at_end": 0,
+    "drain_wall_s": 6.127517029000046
+  },
+  "time_to_post": {
+    "n": 11,
+    "median_s": 14.645233284999904,
+    "p90_s": 15.556039612000127,
+    "max_s": 19.44738719499992,
+    "mean_s": 14.793231433181795,
+    "median_wall_s": 14.645233284999904,
+    "median_capture_delay_s": -0.2333333333333334,
+    "median_pipeline_delay_media_s": 14.86070808933323,
+    "growth": {
+      "slope_s_per_s": -0.011532815408812052,
+      "first_third_median_s": 15.556039612000127,
+      "last_third_median_s": 14.505568770000082,
+      "looks_unbounded": false
+    }
+  },
+  "attributes": {
+    "attribute_accuracy": 0.84,
+    "n_labelled_attrs": 50,
+    "abstain_rate": 0.0,
+    "per_attribute_accuracy": {
+      "upper_color": 1.0,
+      "lower_color": 0.625,
+      "outerwear": 0.6363636363636364,
+      "bag": 1.0,
+      "glasses": 0.8888888888888888
+    },
+    "hallucination_rate": 0.14814814814814814,
+    "hallucinations": 4,
+    "absent_cases": 27,
+    "visits_without_labels": []
+  },
+  "frames": {
+    "offered": 1096,
+    "dropped": 0,
+    "drops_by_reason": {},
+    "drop_rate": 0.0,
+    "late_frames": 0
+  },
+  "vlm": {
+    "calls": 11,
+    "duty_cycle": 0.581820004484618,
+    "truncated_calls": 0,
+    "failed_calls": 0,
+    "mean_call_wall_s": 14.816716259181868,
+    "per_call_means": {
+      "http_s": 14.815636363636365,
+      "prep_ms": 0.9036363636363636,
+      "jpeg_bytes": 5311.909090909091,
+      "new_connection": 0.8181818181818182,
+      "prompt_n": 50.54545454545455,
+      "prompt_ms": 3175.7960000000003,
+      "cache_n": 134.54545454545453,
+      "predicted_n": 60.81818181818182,
+      "predicted_ms": 11635.395545454543
+    }
+  },
+  "gate": {
+    "checked": 1096,
+    "passed": 11,
+    "pass_rate": 0.010036496350364963,
+    "median_gate_ms": 9.9505
+  },
+  "stages": {
+    "gate_ms": {
+      "n": 11,
+      "mean": 99.50254545454544,
+      "median": 85.733,
+      "p90": 86.302,
+      "max": 237.433
+    },
+    "queue_wait_s": {
+      "n": 11,
+      "mean": 0.0043,
+      "median": 0.0001,
+      "p90": 0.0027,
+      "max": 0.0387
+    },
+    "prep_ms": {
+      "n": 11,
+      "mean": 0.9036363636363636,
+      "median": 0.9,
+      "p90": 1.19,
+      "max": 1.21
+    },
+    "http_s": {
+      "n": 11,
+      "mean": 14.815636363636365,
+      "median": 14.79,
+      "p90": 15.387,
+      "max": 19.61
+    },
+    "encode_prefill_ms": {
+      "n": 11,
+      "mean": 3175.7960000000003,
+      "median": 2793.555,
+      "p90": 2814.661,
+      "max": 7941.863
+    },
+    "decode_ms": {
+      "n": 11,
+      "mean": 11635.395545454543,
+      "median": 11995.182,
+      "p90": 12270.841,
+      "max": 12576.023
+    },
+    "server_other_ms": {
+      "n": 11,
+      "mean": 4.443636363636363,
+      "median": 4.23,
+      "p90": 4.97,
+      "max": 6.21
+    },
+    "post_s": {
+      "n": 11,
+      "mean": 0.00023363636363636365,
+      "median": 0.00019,
+      "p90": 0.00029,
+      "max": 0.00054
+    },
+    "total_s": {
+      "n": 11,
+      "mean": 14.920890909090907,
+      "median": 14.8774,
+      "p90": 15.4764,
+      "max": 19.6974
+    }
+  },
+  "queue": {
+    "max_length": 1,
+    "time_avg_length": 0.00017759899053929946
+  }
+}
