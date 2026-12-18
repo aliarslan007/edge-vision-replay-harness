@@ -38,7 +38,7 @@ for i, (lab, rows) in enumerate(runs):
     left = 0; means = [st.mean(r[j] for r in rows) for j in range(len(STAGES))]
     for j, (name, _, _, col) in enumerate(STAGES):
         ax.barh(i, means[j], left=left, color=col, label=name if i == 0 else None, edgecolor="white")
-        if means[j] > 0.045 * XMAX:
+        if means[j] > 0.03 * XMAX:
             ax.text(left + means[j] / 2, i, f"{means[j]:.1f}", ha="center", va="center", color="white", fontsize=8, fontweight="bold")
         left += means[j]
     ax.text(left + 1, i, f"{left:.1f} s  (n={len(rows)})", va="center", fontsize=9)
