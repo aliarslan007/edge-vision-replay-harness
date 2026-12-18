@@ -1,0 +1,142 @@
+{
+  "run": {
+    "speed": 1.0,
+    "sample_fps": 0.03333333333333333,
+    "scored_stream_s": 93.83,
+    "run_wall_s": 2101.631660044999,
+    "pipeline": {
+      "name": "llama_server",
+      "capacity": null,
+      "drop_policy": "reject_new",
+      "gated": false,
+      "url": "http://127.0.0.1:8080",
+      "max_tokens": 2048,
+      "resize_long_side": null,
+      "prompt": "Describe every person visible in this image. Answer with JSON only, in the form {\"persons\": [{\"upper_color\": ..., \"lower_color\": ..., \"outerwear\": ..., \"bag\": ..., \"glasses\": ...}]}. Colours: black, white, grey, red, orange, yellow, green, blue, purple, pink, brown. outerwear, bag, glasses: \"yes\" or \"no\". Use \"unknown\" if you cannot tell. If nobody is visible answer {\"persons\": []}.",
+      "extra": {
+        "cache_prompt": false
+      }
+    },
+    "source": {
+      "type": "ImageSequenceSource",
+      "native_fps": 30.0,
+      "duration_s": 93.83333333333333,
+      "path": "streams/test_01_tail.frames.txt",
+      "n_frames": 2815
+    },
+    "meta": {
+      "tag": "baseline_part2",
+      "argv": [
+        "--source",
+        "streams/test_01_tail.frames.txt",
+        "--gt",
+        "streams/test_01_tail.gt.json",
+        "--labels",
+        "streams/labels.json",
+        "--pipeline",
+        "llama",
+        "--interval-s",
+        "30",
+        "--capacity",
+        "none",
+        "--speed",
+        "1",
+        "--drain-timeout",
+        "inf",
+        "--max-tokens",
+        "2048",
+        "--extra",
+        "{\"cache_prompt\": false}",
+        "--tag",
+        "baseline_part2",
+        "--out",
+        "runs/baseline_part2"
+      ],
+      "gt": "streams/test_01_tail.gt.json",
+      "labels": "streams/labels.json",
+      "interval_s": 30.0,
+      "drain_timeout_s": "inf"
+    },
+    "warning": null
+  },
+  "entries": {
+    "n_entries": 5,
+    "n_visits": 4,
+    "n_repeat_passes_merged": 1,
+    "entry_recall": 0.0,
+    "missed_visits": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "records": {
+    "n_records": 0,
+    "n_valid": 0,
+    "n_invalid_outputs": 0,
+    "invalid_output_rate": 0.0,
+    "duplicates": 0,
+    "false_records": 0,
+    "duplicates_per_hour": 0.0,
+    "false_per_hour": 0.0,
+    "false_in_hard_negatives": {},
+    "meets_target_2_per_hour": true
+  },
+  "end_of_stream": {
+    "drain_timeout_s": Infinity,
+    "records_posted_after_stream_end": 0,
+    "frames_unfinished_at_end": 0,
+    "drain_wall_s": 1981.6315747499993
+  },
+  "time_to_post": {
+    "n": 0,
+    "median_s": null,
+    "p90_s": null,
+    "max_s": null,
+    "mean_s": null,
+    "median_wall_s": null,
+    "median_capture_delay_s": null,
+    "median_pipeline_delay_media_s": null,
+    "growth": null
+  },
+  "attributes": {
+    "attribute_accuracy": null,
+    "n_labelled_attrs": 0,
+    "abstain_rate": null,
+    "per_attribute_accuracy": {
+      "upper_color": null,
+      "lower_color": null,
+      "outerwear": null,
+      "bag": null,
+      "glasses": null
+    },
+    "hallucination_rate": null,
+    "hallucinations": 0,
+    "absent_cases": 0,
+    "visits_without_labels": []
+  },
+  "frames": {
+    "offered": 4,
+    "dropped": 0,
+    "drops_by_reason": {},
+    "drop_rate": 0.0,
+    "late_frames": 0
+  },
+  "vlm": {
+    "calls": 4,
+    "duty_cycle": 0.9999854824512872,
+    "mean_call_wall_s": 525.4002873762495,
+    "per_call_means": {
+      "http_s": 525.394,
+      "prompt_n": 590.0,
+      "prompt_ms": 475588.80025,
+      "predicted_n": 49.5,
+      "predicted_ms": 49741.6905
+    }
+  },
+  "queue": {
+    "max_length": 3,
+    "time_avg_length": 1.8866078752751658
+  }
+}
