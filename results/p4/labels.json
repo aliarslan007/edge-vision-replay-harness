@@ -1,0 +1,51 @@
+{
+ "0002_P2": {
+  "upper_color": "blue",
+  "lower_color": "blue",
+  "outerwear": "no",
+  "bag": "no",
+  "glasses": "no"
+ },
+ "0004_P2": {
+  "upper_color": "blue",
+  "lower_color": "blue",
+  "outerwear": "no",
+  "bag": "no",
+  "glasses": null
+ },
+ "0006_P2": {
+  "upper_color": "black",
+  "lower_color": null,
+  "outerwear": "yes",
+  "bag": "no",
+  "glasses": "no"
+ },
+ "0009_P2": {
+  "upper_color": "black",
+  "lower_color": "blue",
+  "outerwear": "no",
+  "bag": "no",
+  "glasses": "no"
+ },
+ "0013_P2": {
+  "upper_color": "white",
+  "lower_color": null,
+  "outerwear": "no",
+  "bag": "no",
+  "glasses": "no"
+ },
+ "0022_P2": {
+  "upper_color": "pink",
+  "lower_color": "black",
+  "outerwear": "no",
+  "bag": "no",
+  "glasses": "no"
+ },
+ "0024_P2": {
+  "upper_color": "black",
+  "lower_color": "blue",
+  "outerwear": "yes",
+  "bag": "no",
+  "glasses": "yes"
+ }
+}
