@@ -1,0 +1,6 @@
+name,group,decoder,encoder,attr_accuracy,hallucination_rate,invalid_outputs,median_output_tokens,median_wall_s,attrs_scored
+dec_BF16_enc_F16,decoder_sweep_enc_F16,Qwen3.5-2B-BF16.gguf,mmproj-qwen3.5-2b-f16.gguf,0.7969,0.1714,0,41.0,1.1546469926834106,192
+dec_Q8_0_enc_F16,decoder_sweep_enc_F16,Qwen3.5-2B-Q8_0.gguf,mmproj-qwen3.5-2b-f16.gguf,0.8021,0.1619,0,41.0,0.8184088468551636,192
+dec_Q4_K_M_enc_F16,decoder_sweep_enc_F16,Qwen3.5-2B-Q4_K_M.gguf,mmproj-qwen3.5-2b-f16.gguf,0.8125,0.1048,0,41.0,0.8401589393615723,192
+dec_BF16_enc_Q8_0,encoder_sweep_dec_BF16,Qwen3.5-2B-BF16.gguf,mmproj-qwen3.5-2b-q8_0.gguf,0.776,0.1905,0,41.0,1.1686607599258423,192
+dec_Q8_0_enc_Q8_0,encoder_sweep_dec_Q8_0,Qwen3.5-2B-Q8_0.gguf,mmproj-qwen3.5-2b-q8_0.gguf,0.8021,0.1619,0,41.0,0.8207553625106812,192
