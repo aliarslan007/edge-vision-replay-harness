@@ -7,3 +7,5 @@ from .pipelines import QueuedVLMPipeline, StubVLM, LlamaServerVLM
 from .scoring import score, build_visits, summary_line
 from .gates import Mog2Gate, load_gate
 from .sinks import SinkHub, JsonlSink, WebhookSink, DashboardSink
+from .preview import PreviewBuffer, CropStore
+from .control import RunController

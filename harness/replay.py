@@ -81,8 +81,10 @@ class PipelineContext:
 
 def run_replay(source: FrameSource, pipeline, log: EventLog, sample_fps: float, speed: float = 1.0,
                max_duration_s: Optional[float] = None, drain_timeout_s: float = 120.0,
-               meta: Optional[dict] = None) -> dict:
-    """Serve `source` to `pipeline` at `sample_fps` (stream time) and `speed`x wall clock."""
+               meta: Optional[dict] = None, stop_event: Optional[threading.Event] = None) -> dict:
+    """Serve `source` to `pipeline` at `sample_fps` (stream time) and `speed`x wall clock.
+    `stop_event` (optional): set it to end the run early (dashboard Stop button). Queued frames are discarded,
+    a VLM call already running is allowed to finish, then the run ends normally."""
     if source.is_live and speed != 1.0:
         raise ValueError("a live camera can only run at speed 1.0")
     if sample_fps <= 0 or speed <= 0:
@@ -99,16 +101,20 @@ def run_replay(source: FrameSource, pipeline, log: EventLog, sample_fps: float, 
     k = n_dropped = n_late = 0
     try:
         while True:
+            if stop_event is not None and stop_event.is_set():
+                break
             media_t = k * period
             if max_duration_s is not None and media_t >= max_duration_s:
                 break
             due = t0 + media_t / speed
             if source.is_live:
-                _sleep_until(due)
+                _sleep_until(due, stop_event)
                 got = source.read(media_t)
             else:
                 got = source.read(media_t)          # decode ahead of time ...
-                _sleep_until(due)                   # ... then wait until the frame is due
+                _sleep_until(due, stop_event)       # ... then wait until the frame is due
+            if stop_event is not None and stop_event.is_set():
+                break
             if got is None:
                 break
             img, mts = got
@@ -127,14 +133,19 @@ def run_replay(source: FrameSource, pipeline, log: EventLog, sample_fps: float, 
     finally:
         log.write("stream_end", n_frames=k, n_dropped=n_dropped, n_late=n_late, media_end=k * period,
                   stream_end_media_ts=(now() - t0) * speed, drain_timeout_s=drain_timeout_s)
-        drained = pipeline.drain(drain_timeout_s)
+        stopped = stop_event is not None and stop_event.is_set()
+        if stopped and hasattr(pipeline, "abort"):
+            pipeline.abort()
+        drained = pipeline.drain(60.0 if stopped else drain_timeout_s)
         pipeline.stop()
-        log.write("run_end", drained=drained)
-    return {"frames": k, "dropped": n_dropped, "late": n_late, "drained": drained}
+        log.write("run_end", drained=drained, stopped=stopped)
+    return {"frames": k, "dropped": n_dropped, "late": n_late, "drained": drained, "stopped": stopped}
 
 
-def _sleep_until(t: float):
+def _sleep_until(t: float, stop_event: Optional[threading.Event] = None):
     while True:
+        if stop_event is not None and stop_event.is_set():
+            return
         dt = t - now()
         if dt <= 0:
             return

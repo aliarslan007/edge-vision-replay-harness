@@ -48,6 +48,8 @@ class QueuedVLMPipeline:
         self._cv = threading.Condition()
         self._busy = False
         self._stop = False
+        self.preview = None                          # optional PreviewBuffer (dashboard live view), set by run_replay.py
+        self.crops = None                            # optional CropStore (picture of what the VLM saw, per call)
 
     def describe(self) -> dict:
         return {"name": self.name, "capacity": self.capacity, "drop_policy": self.drop_policy,
@@ -70,11 +72,18 @@ class QueuedVLMPipeline:
         frame.meta["gate_ms"] = ms
         if info.get("bbox") is not None:
             frame.meta["bbox"] = [int(v) for v in info["bbox"]]
+        if self.preview is not None:
+            try:
+                self.preview.gate(frame, bool(passed), info)         # one tuple assignment; never raises into the run
+            except Exception:
+                pass
         self.ctx.event("gate", frame_id=frame.frame_id, media_ts=frame.media_ts, passed=bool(passed),
                        gate_ms=round(ms, 3), **{k: v for k, v in info.items() if k in ("bbox", "score", "reason")})
         return bool(passed)
 
     def offer(self, frame: Frame) -> bool:
+        if self.preview is not None:
+            self.preview.offer(frame)                # remember the pointer; encoding happens in the web thread
         if self.gate is not None and not self._run_gate(frame):
             return True                              # consumed by the gate: not a drop
         with self._cv:
@@ -112,6 +121,11 @@ class QueuedVLMPipeline:
             if s < 1:
                 img = cv2.resize(img, (max(1, int(w * s)), max(1, int(h * s))), interpolation=cv2.INTER_AREA)
         frame.meta["prep"] = {"crop_applied": applied, "full_hw": list(frame.image.shape[:2]), "sent_hw": list(img.shape[:2])}
+        if self.crops is not None and frame.meta.get("call_id") is not None:
+            try:
+                self.crops.put(frame.meta["call_id"], img)       # worker thread, ~1 ms, once per call
+            except Exception:
+                pass
         return img
 
     def _worker(self):
@@ -127,6 +141,7 @@ class QueuedVLMPipeline:
             t_deq = now()
             self.ctx.queue_len(n)
             cid = self.ctx.vlm_start(frame)
+            frame.meta["call_id"] = cid
             try:
                 out = self.describe_frame(frame)
                 raw, timings = out if isinstance(out, tuple) else (out, {})
@@ -165,6 +180,16 @@ class QueuedVLMPipeline:
             st["server_other_ms"] = round(tm["http_s"] * 1000 - tm["prompt_ms"] - tm["predicted_ms"], 2)
         st["stage_sum_vs_total_note"] = "total_s = gate + queue_wait + call(prep+http) + post"
         self.ctx.event("stages", **st)
+
+    def abort(self):
+        """Stop button: forget every queued frame (logged as dropped 'stopped'); a call already running finishes."""
+        with self._cv:
+            left = list(self._q)
+            self._q.clear()
+            self._cv.notify_all()
+        for f in left:
+            self.ctx.drop(f, "stopped")
+        self.ctx.queue_len(0)
 
     def drain(self, timeout_s: float) -> bool:
         deadline = now() + timeout_s
