@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # One-command demo on the Pi: llama-server + gate + VLM + live dashboard (+ jsonl log).
-# Same settings as lineage step L6 (cached prompt v2, thinking off, queue 1, crop, 224 px, JSON-schema output).
+# FINAL configuration (M3 doorway mode, run L17): LoRA Q8_0 decoder + Q8_0 encoder, prompt v2 + grammar_extra2.json,
+# detector threshold 0.25, visit window 3 s, re-ID 0.4, minimum box 0.034, PER_TRACK=1 STUB_RECORDS=1, queue 1, 4 fps, 224 px.
+# (README_M3.md lists the same settings.)  Override any of them with env vars, e.g. the old model:
+#   MODEL=~/a2/models/qwen3.5-2b-bf16.gguf MMPROJ=~/a2/models/mmproj-qwen3.5-2b-f16.gguf THRESH=0.35 demo/run_demo.sh control
 #
 #   demo/run_demo.sh replay streams/demo_01.frames.txt streams/demo_01.gt.json    # recorded stream, scored
 #   demo/run_demo.sh replay streams/demo_01.frames.txt                            # recorded stream, no scoring
@@ -18,12 +21,13 @@ set -u
 MODE="${1:-replay}"; STREAM="${2:-}"; GT="${3:-}"
 cd "$(dirname "$0")/.."                                   # repo root
 
-MODEL="${MODEL:-$HOME/a2/models/qwen3.5-2b-bf16.gguf}"
-MMPROJ="${MMPROJ:-$HOME/a2/models/mmproj-qwen3.5-2b-f16.gguf}"
+MODEL="${MODEL:-$HOME/a2/models/qwen3.5-2b-lora-q8_0.gguf}"
+MMPROJ="${MMPROJ:-$HOME/a2/models/mmproj-qwen3.5-2b-q8_0.gguf}"
 LLAMA="${LLAMA:-$HOME/a2/llama.cpp/build/bin/llama-server}"
 PORT_LLAMA="${PORT_LLAMA:-8080}"; PORT_DASH="${PORT_DASH:-8000}"
-THRESH="${THRESH:-0.35}"; RES="${RES:-224}"; LINGER="${LINGER:-600}"
+THRESH="${THRESH:-0.25}"; RES="${RES:-224}"; LINGER="${LINGER:-600}"
 CAM="${CAM:-camera:0}"; MAXDUR="${MAXDUR:-0}"
+GRAMMAR="${GRAMMAR:-tools/m3/grammar_extra2.json}"
 SERVER_EXTRA="${SERVER_EXTRA---no-repack}"; VIDEOS="${VIDEOS:-}"
 STAMP="$(date +%Y%m%d_%H%M%S)"; OUT="runs/demo_${MODE}_${STAMP}"
 run() { if [ "${DRY:-0}" = 1 ]; then echo "+ $*"; else "$@"; fi; }
@@ -35,7 +39,7 @@ case "$MODE" in
   control) SRC="$STREAM"; SPEED="--speed 1" ;;           # optional stream (+ gt) is added to the page's dropdown
   *) echo "mode must be 'replay', 'camera' or 'control'"; exit 1 ;;
 esac
-[ "${DRY:-0}" = 1 ] || for f in "$MODEL" "$MMPROJ" "$LLAMA" prompts/prompt_v2.txt tools/m2/schema_extra.json; do
+[ "${DRY:-0}" = 1 ] || for f in "$MODEL" "$MMPROJ" "$LLAMA" prompts/prompt_v2.txt "$GRAMMAR"; do
   [ -e "$f" ] || { echo "missing: $f"; exit 1; }; done
 [ "${DRY:-0}" = 1 ] || { [ "$MODE" = camera ] || [ "$MODE" = control -a -z "$STREAM" ] || [ -e "$STREAM" ] || { echo "missing stream: $STREAM"; exit 1; }; }
 
@@ -66,6 +70,7 @@ cleanup() { [ "$STARTED_SERVER" = 1 ] && [ -n "${SERVER_PID:-}" ] && { echo "[de
 
 # --- 2. gate settings (same as the lineage runs) -----------------------------------------------------------
 export GATE_ONNX="${GATE_ONNX:-models/yolo11n_320.onnx}" GATE_THREADS=1 GATE_MIN_HITS=2 GATE_VISIT_WINDOW=3 GATE_REID=0.4
+export GATE_MIN_AREA="${GATE_MIN_AREA:-0.034}" PER_TRACK="${PER_TRACK:-1}" STUB_RECORDS="${STUB_RECORDS:-1}"
 
 # --- 3. harness ---------------------------------------------------------------------------------------------
 IP="$(hostname -I 2>/dev/null | awk '{print $1}')"; IP="${IP:-localhost}"
@@ -85,7 +90,7 @@ run taskset -c 0 python3 run_replay.py $SRCARG $SCORING $SPEED $MD $CTRL \
   --prompt-file prompts/prompt_v2.txt --layout system --cache-prompt on --thinking off \
   --capacity 1 --drop-policy drop_oldest \
   --sample-fps 4 --gate on --gate-spec gating.chain:make_gate --gate-threshold "$THRESH" \
-  --crop on --res "$RES" --extra "$(cat tools/m2/schema_extra.json)" \
+  --crop on --res "$RES" --extra "$(cat "$GRAMMAR")" \
   --sink "dashboard:${PORT_DASH}" --sink "jsonl:${OUT}/records.jsonl" --sink-linger "$LINGER" \
   --out "$OUT" --tag "demo_${MODE}"
 echo "[demo] done. run folder: ${OUT}"
