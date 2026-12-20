@@ -80,6 +80,13 @@ def score(events: list[dict], gt: dict, labels: Optional[dict] = None,
         if not cands:
             false_recs.append(r)
             continue
+        if __import__("os").environ.get("SCORE_MATCH") == "one_to_one":   # SCORE_MATCH
+            free = [v for v in cands if not per_visit.get(v["visit_id"])]
+            if free:
+                before = [v for v in free if v["start_s"] <= ts]
+                v = max(before, key=lambda v: v["start_s"]) if before else min(free, key=lambda v: v["start_s"])
+                per_visit[v["visit_id"]].append(r)
+                continue
         v = min(cands, key=lambda v: 0 if v["start_s"] <= ts <= v["end_s"] else
                 min(abs(ts - v["start_s"]), abs(ts - v["end_s"])))
         per_visit[v["visit_id"]].append(r)

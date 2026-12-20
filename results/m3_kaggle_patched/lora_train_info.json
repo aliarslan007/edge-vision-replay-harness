@@ -1,0 +1,10 @@
+{
+ "r": 16,
+ "alpha": 32,
+ "epochs": 3,
+ "accum": 8,
+ "lr": 0.0001,
+ "train": 72,
+ "val": 7,
+ "targets": 186
+}

@@ -1,0 +1,238 @@
+{
+  "run": {
+    "speed": 1.0,
+    "sample_fps": 4.0,
+    "scored_stream_s": 65.37,
+    "run_wall_s": 65.50026607399923,
+    "pipeline": {
+      "name": "stub_vlm",
+      "capacity": 1,
+      "drop_policy": "drop_oldest",
+      "gated": true,
+      "crop": true,
+      "res": null,
+      "service_s": 0.01
+    },
+    "source": {
+      "type": "VideoFileSource",
+      "native_fps": 30.0,
+      "duration_s": 65.36666666666666,
+      "path": "streams/crowded_all.mp4"
+    },
+    "meta": {
+      "tag": "gc_hits1",
+      "argv": [
+        "--source",
+        "streams/crowded_all.mp4",
+        "--gt",
+        "streams/crowded_all.gt.json",
+        "--labels",
+        "streams/labels.json",
+        "--pipeline",
+        "stub",
+        "--service-s",
+        "0.01",
+        "--speed",
+        "1",
+        "--capacity",
+        "1",
+        "--drop-policy",
+        "drop_oldest",
+        "--sample-fps",
+        "4",
+        "--gate",
+        "on",
+        "--gate-spec",
+        "gating.chain:make_gate",
+        "--gate-threshold",
+        "0.25",
+        "--crop",
+        "on",
+        "--out",
+        "runs/GC_hits1",
+        "--tag",
+        "gc_hits1"
+      ],
+      "gt": "streams/crowded_all.gt.json",
+      "labels": "streams/labels.json",
+      "interval_s": null,
+      "drain_timeout_s": "inf",
+      "max_tokens": 2048,
+      "extra": null
+    },
+    "warning": null
+  },
+  "entries": {
+    "n_entries": 50,
+    "n_visits": 50,
+    "n_repeat_passes_merged": 0,
+    "entry_recall": 0.5,
+    "missed_visits": [
+      3,
+      5,
+      7,
+      11,
+      12,
+      15,
+      16,
+      18,
+      22,
+      23,
+      25,
+      26,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      38,
+      40,
+      41,
+      42,
+      46,
+      48,
+      49
+    ]
+  },
+  "records": {
+    "n_records": 102,
+    "n_valid": 102,
+    "n_invalid_outputs": 0,
+    "invalid_output_rate": 0.0,
+    "duplicates": 77,
+    "false_records": 0,
+    "duplicates_per_hour": 4240.477283157411,
+    "false_per_hour": 0.0,
+    "false_in_hard_negatives": {},
+    "meets_target_2_per_hour": false
+  },
+  "end_of_stream": {
+    "drain_timeout_s": Infinity,
+    "records_posted_after_stream_end": 0,
+    "frames_unfinished_at_end": 0,
+    "drain_wall_s": 0.00020042400137754157
+  },
+  "time_to_post": {
+    "n": 25,
+    "median_s": 1.7773404379980917,
+    "p90_s": 2.0442848491989536,
+    "max_s": 2.058352443000331,
+    "mean_s": 1.624217964399333,
+    "median_wall_s": 1.7773404379980917,
+    "median_capture_delay_s": 1.7336666666666645,
+    "median_pipeline_delay_media_s": 0.04368135133311846,
+    "growth": {
+      "slope_s_per_s": 0.0001410387801220782,
+      "first_third_median_s": 1.805944173998796,
+      "last_third_median_s": 1.776378201000071,
+      "looks_unbounded": false
+    }
+  },
+  "attributes": {
+    "attribute_accuracy": null,
+    "n_labelled_attrs": 0,
+    "abstain_rate": null,
+    "per_attribute_accuracy": {
+      "upper_color": null,
+      "lower_color": null,
+      "outerwear": null,
+      "bag": null,
+      "glasses": null
+    },
+    "hallucination_rate": null,
+    "hallucinations": 0,
+    "absent_cases": 0,
+    "visits_without_labels": [
+      "crowd_P2E_S5_C2.1_0_P2",
+      "crowd_P2E_S5_C2.1_1_P2",
+      "crowd_P2E_S5_C2.1_2_P2",
+      "crowd_P2E_S5_C2.1_4_P2",
+      "crowd_P2E_S5_C2.1_6_P2",
+      "crowd_P2E_S5_C2.1_8_P2",
+      "crowd_P2E_S5_C2.1_9_P2",
+      "crowd_P2E_S5_C2.1_10_P2",
+      "crowd_P2E_S5_C2.1_13_P2",
+      "crowd_P2E_S5_C2.1_14_P2",
+      "crowd_P2E_S5_C2.1_17_P2",
+      "crowd_P2E_S5_C2.1_19_P2",
+      "crowd_P2E_S5_C2.1_20_P2",
+      "crowd_P2E_S5_C2.1_21_P2",
+      "crowd_P2L_S5_C2.1_24_P2",
+      "crowd_P2L_S5_C2.1_27_P2",
+      "crowd_P2L_S5_C2.1_30_P2",
+      "crowd_P2L_S5_C2.1_35_P2",
+      "crowd_P2L_S5_C2.1_36_P2",
+      "crowd_P2L_S5_C2.1_37_P2",
+      "crowd_P2L_S5_C2.1_39_P2",
+      "crowd_P2L_S5_C2.1_43_P2",
+      "crowd_P2L_S5_C2.1_44_P2",
+      "crowd_P2L_S5_C2.1_45_P2",
+      "crowd_P2L_S5_C2.1_47_P2"
+    ]
+  },
+  "frames": {
+    "offered": 262,
+    "dropped": 0,
+    "drops_by_reason": {},
+    "drop_rate": 0.0,
+    "late_frames": 0
+  },
+  "vlm": {
+    "calls": 38,
+    "duty_cycle": 0.006444572889572213,
+    "truncated_calls": 0,
+    "failed_calls": 0,
+    "mean_call_wall_s": 0.011108453657901632,
+    "per_call_means": {
+      "prep_ms": 0.011184210526315791
+    }
+  },
+  "gate": {
+    "checked": 262,
+    "passed": 38,
+    "pass_rate": 0.1450381679389313,
+    "median_gate_ms": 43.759
+  },
+  "stages": {
+    "gate_ms": {
+      "n": 38,
+      "mean": 46.23028947368421,
+      "median": 45.302,
+      "p90": 47.0266,
+      "max": 64.427
+    },
+    "queue_wait_s": {
+      "n": 38,
+      "mean": 0.0010578947368421055,
+      "median": 0.0001,
+      "p90": 0.0031200000000000017,
+      "max": 0.0038
+    },
+    "prep_ms": {
+      "n": 38,
+      "mean": 0.011184210526315791,
+      "median": 0.0095,
+      "p90": 0.014,
+      "max": 0.03
+    },
+    "post_s": {
+      "n": 38,
+      "mean": 0.0003592105263157895,
+      "median": 0.00035,
+      "p90": 0.00045300000000000006,
+      "max": 0.00053
+    },
+    "total_s": {
+      "n": 38,
+      "mean": 0.05886842105263159,
+      "median": 0.0584,
+      "p90": 0.06053,
+      "max": 0.0789
+    }
+  },
+  "queue": {
+    "max_length": 1,
+    "time_avg_length": 0.0006904799377606319
+  }
+}

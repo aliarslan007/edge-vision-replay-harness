@@ -1,0 +1,1 @@
+{"grammar": "root ::= \"upper_color=\" color \" lower_color=\" color \" outerwear=\" yn \" bag=\" yn \" glasses=\" yn\ncolor ::= (\"black\" | \"white\" | \"grey\" | \"red\" | \"orange\" | \"yellow\" | \"green\" | \"blue\" | \"purple\" | \"pink\" | \"brown\" | \"unknown\")\nyn ::= (\"yes\" | \"no\" | \"unknown\")\n"}
