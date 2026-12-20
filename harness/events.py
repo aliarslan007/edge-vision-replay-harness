@@ -22,6 +22,7 @@ class EventLog:
         self._n = 0
         self._flush_every = flush_every
         self._listeners = []
+        self._closed = False
 
     def add_listener(self, fn):
         """fn(event_dict) is called after every write (e.g. a record sink). Exceptions in fn are swallowed."""
@@ -31,6 +32,8 @@ class EventLog:
         fields = {"ev": ev, "wall_ts": fields.pop("wall_ts", None) or now(), **fields}
         line = json.dumps(fields, default=_default)
         with self._lock:
+            if self._closed:                         # a call that finished after the run was closed (Stop): ignore
+                return fields
             self._f.write(line + "\n")
             self._n += 1
             if self._n % self._flush_every == 0:
@@ -44,8 +47,10 @@ class EventLog:
 
     def close(self):
         with self._lock:
-            self._f.flush()
-            self._f.close()
+            if not self._closed:
+                self._closed = True
+                self._f.flush()
+                self._f.close()
 
 
 def _default(o):

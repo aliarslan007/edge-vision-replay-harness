@@ -12,10 +12,10 @@ Examples
   # live camera (USB index 0, or an RTSP / MJPEG URL)
   python run_replay.py --source camera:0 --pipeline llama --sample-fps 1 --max-duration 60 --out runs/live
 """
-import argparse, json, sys
+import argparse, json, sys, threading, time, urllib.request
 from pathlib import Path
 
-from harness import SinkHub, load_gate, EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
+from harness import RunController, SinkHub, load_gate, EventLog, open_source, run_replay, StubVLM, LlamaServerVLM, read_log, score, summary_line, build_visits
 from harness.schema import ATTRS
 from harness.plots import plot_queue, plot_ttp
 
@@ -47,7 +47,11 @@ def oracle_gate(gt):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", required=True, help="video file, image folder, frame-list .txt, camera:N, rtsp://, http://")
+    ap.add_argument("--source", default=None, help="video file, image folder, frame-list .txt, camera:N, rtsp://, http://  "
+                    "(required, except with --control where the page offers the live camera and recorded videos)")
+    ap.add_argument("--live-source", default="camera:0", help="--control: the live camera offered on the page (camera:N or an rtsp:// URL)")
+    ap.add_argument("--video-dir", action="append", default=None, metavar="DIR",
+                    help="--control: folder(s) whose .mp4/.mov/.avi/.mkv files are offered on the page as recorded videos (default: streams)")
     ap.add_argument("--native-fps", type=float, default=None, help="override the source frame rate (image folders default to 30)")
     rate = ap.add_mutually_exclusive_group(required=True)
     rate.add_argument("--sample-fps", type=float, help="frames per STREAM second handed to the pipeline (e.g. 2)")
@@ -88,6 +92,11 @@ def main(argv=None):
     ap.add_argument("--labels", default=None, help="attribute labels from P4")
     ap.add_argument("--sink", action="append", default=[], metavar="SPEC",
                     help="where posted records go (repeatable): jsonl:PATH | webhook:URL | dashboard:PORT (live page at http://<host>:PORT/)")
+    ap.add_argument("--control", action="store_true",
+                    help="dashboard gets Start / Stop buttons: nothing runs until Start is pressed; Stop ends the run, Start again "
+                         "begins a new one (--out becomes a folder with run_001, run_002, ...). Needs --sink dashboard:PORT")
+    ap.add_argument("--no-preview", action="store_true",
+                    help="dashboard: do not keep the latest frame for the live preview panel (default: preview on)")
     ap.add_argument("--sink-linger", type=float, default=0.0,
                     help="seconds to keep the dashboard up after the run ends (for the demo)")
     ap.add_argument("--out", required=True, help="run folder (events.jsonl, metrics.json, plots)")
@@ -110,45 +119,108 @@ def main(argv=None):
     res = a.res if a.res else a.resize
     if a.crop == "on" and a.gate == "off":
         ap.error("--crop on needs --gate on (the gate supplies the bbox); without a bbox the full frame is sent")
-    gate = load_gate(a.gate_spec, a.gate_threshold) if a.gate == "on" else (oracle_gate(gt) if (a.oracle_gate and gt) else None)
-    common = dict(capacity=cap, drop_policy=a.drop_policy, gate=gate, crop=(a.crop == "on"), res=res, crop_margin=a.crop_pad)
-    if a.pipeline == "stub":
-        pipe = StubVLM(service_s=a.service_s, oracle=oracle_from_gt(gt, labels) if gt else None, **common)
-    else:
+    if a.control and not any(x.strip().lower().startswith("dashboard") for x in a.sink):
+        ap.error("--control needs a dashboard sink, e.g. --sink dashboard:8000")
+    if not a.control and not a.source:
+        ap.error("--source is required (or use --control to pick the camera or a video on the dashboard)")
+
+    def is_live(spec):
+        return spec.startswith(("camera:", "rtsp://", "http://", "https://"))
+
+    def source_options():
+        """What the dashboard offers for the next Start. First = default = the live camera."""
+        opts = [{"id": "live", "label": "Live camera", "spec": a.live_source}]
+        seen = {a.live_source}
+        files = []
+        if a.source and a.source not in seen:
+            files.append(Path(a.source))
+        for d in (a.video_dir or ["streams"]):
+            if Path(d).is_dir():
+                files += sorted(f for f in Path(d).iterdir() if f.suffix.lower() in (".mp4", ".mov", ".avi", ".mkv", ".m4v"))
+        for f in files:
+            sp = str(f)
+            if sp in seen:
+                continue
+            seen.add(sp)
+            opts.append({"id": "video:" + f.name, "label": "Video: " + f.name, "spec": sp})
+        return opts
+
+    def make_pipeline(use_gt=True):
+        """A fresh gate + queue + VLM client for ONE run (so a restart never inherits tracker or queue state)."""
+        gate = load_gate(a.gate_spec, a.gate_threshold) if a.gate == "on" else (oracle_gate(gt) if (a.oracle_gate and gt and use_gt) else None)
+        common = dict(capacity=cap, drop_policy=a.drop_policy, gate=gate, crop=(a.crop == "on"), res=res, crop_margin=a.crop_pad)
+        if a.pipeline == "stub":
+            return StubVLM(service_s=a.service_s, oracle=oracle_from_gt(gt, labels) if (gt and use_gt) else None, **common)
         prompt = Path(a.prompt_file).read_text().strip() if a.prompt_file else None
-        pipe = LlamaServerVLM(url=a.llama_url, prompt=prompt, timeout_s=a.timeout, max_tokens=a.max_tokens, extra=extra, layout=a.layout,
+        return LlamaServerVLM(url=a.llama_url, prompt=prompt, timeout_s=a.timeout, max_tokens=a.max_tokens, extra=extra, layout=a.layout,
                               cache_prompt=(a.cache_prompt == "on"),
                               thinking={"default": None, "on": True, "off": False}[a.thinking], **common)
 
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    src = open_source(a.source, a.native_fps)
-    log = EventLog(out / "events.jsonl")
     try:
-        hub = SinkHub(a.sink)
+        hub = SinkHub(a.sink, preview=not a.no_preview)
     except ValueError as e:
         ap.error(str(e))
-    hub.attach(log)
     for d in hub.describe():
         print("sink:", d)
-    try:
-        info = run_replay(src, pipe, log, sample_fps=sample_fps, speed=a.speed, max_duration_s=a.max_duration,
-                          drain_timeout_s=drain,
-                          meta={"tag": a.tag, "argv": sys.argv[1:], "gt": a.gt, "labels": a.labels,
-                                "interval_s": a.interval_s, "drain_timeout_s": a.drain_timeout,
-                                "max_tokens": a.max_tokens, "extra": extra})
-    finally:
-        log.close(); src.close()
-    print("replay finished:", info)
-    if gt:
-        res = score(read_log(out / "events.jsonl"), gt, labels)
-        (out / "metrics.json").write_text(json.dumps({k: v for k, v in res.items() if k != "_detail"}, indent=2))
-        plot_queue(res, out / "queue_length.png"); plot_ttp(res, out / "time_to_post.png")
-        import csv
-        rows = res["_detail"]["ttp"]
-        if rows:
-            with open(out / "breakdown.csv", "w", newline="") as fh:
-                w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-        print(summary_line(res))
+
+    def execute(out: Path, stop_event=None, spec=None):
+        """One complete run: open source, build pipeline, replay, score, close. Returns the run_replay summary."""
+        spec = spec or a.source
+        live = is_live(spec)
+        speed = 1.0 if live else a.speed                     # a live camera always runs in real time
+        use_gt = bool(gt) and not live and spec == a.source   # ground truth belongs to the --source video only
+        if a.control and a.pipeline == "llama":              # say "server not reachable" on the page, not 200 failed calls
+            try:
+                urllib.request.urlopen(a.llama_url.rstrip("/") + "/health", timeout=3).read()
+            except Exception as exc:
+                raise RuntimeError(f"llama-server not reachable at {a.llama_url} ({type(exc).__name__}). Start it first.")
+        pipe = make_pipeline(use_gt)
+        out.mkdir(parents=True, exist_ok=True)
+        src = open_source(spec, a.native_fps)
+        log = EventLog(out / "events.jsonl")
+        hub.attach(log)
+        pipe.preview = hub.preview                            # None unless a dashboard sink is on
+        pipe.crops = hub.crops
+        if hub.crops is not None:
+            hub.crops.reset(out / "crops")                    # picture of each call, also saved next to events.jsonl
+        try:
+            info = run_replay(src, pipe, log, sample_fps=sample_fps, speed=speed, max_duration_s=a.max_duration,
+                              drain_timeout_s=drain, stop_event=stop_event,
+                              meta={"tag": a.tag, "argv": sys.argv[1:], "gt": a.gt if use_gt else None, "labels": a.labels if use_gt else None, "source_spec": spec,
+                                    "interval_s": a.interval_s, "drain_timeout_s": a.drain_timeout,
+                                    "max_tokens": a.max_tokens, "extra": extra})
+        finally:
+            log.close(); src.close()
+        print("replay finished:", info)
+        if use_gt:
+            res_ = score(read_log(out / "events.jsonl"), gt, labels)
+            (out / "metrics.json").write_text(json.dumps({k: v for k, v in res_.items() if k != "_detail"}, indent=2))
+            plot_queue(res_, out / "queue_length.png"); plot_ttp(res_, out / "time_to_post.png")
+            import csv
+            rows = res_["_detail"]["ttp"]
+            if rows:
+                with open(out / "breakdown.csv", "w", newline="") as fh:
+                    w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+            print(summary_line(res_))
+        return info
+
+    out = Path(a.out)
+    if a.control:
+        opts = source_options()
+        ctrl = RunController(lambda n, ev, chosen: execute(out / f"run_{n:03d}", ev, chosen.get("spec")),
+                             on_reset=lambda n: hub.reset_views(), sources=opts)
+        print("[control] sources on the page:", ", ".join(f"{o['label']} ({o['spec']})" for o in opts))
+        hub.state.control = ctrl
+        print("[control] open the dashboard and press Start. Ctrl-C quits.")
+        try:
+            while True:
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            ctrl.stop(); ctrl.join(90)
+        hub.close()
+        return 0
+
+    execute(out)
     if a.sink:
         print("sink stats:", hub.stats())
     hub.finish(a.sink_linger)
