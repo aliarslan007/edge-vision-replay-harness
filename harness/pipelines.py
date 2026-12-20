@@ -86,6 +86,15 @@ class QueuedVLMPipeline:
             self.preview.offer(frame)                # remember the pointer; encoding happens in the web thread
         if self.gate is not None and not self._run_gate(frame):
             return True                              # consumed by the gate: not a drop
+        if self.gate is not None and __import__("os").environ.get("PER_TRACK") == "1":   # PER_TRACK
+            trs = list(getattr(self.gate, "last_sent", None) or [])
+            if len(trs) > 1:
+                area = lambda t: (t["box"][2] - t["box"][0]) * (t["box"][3] - t["box"][1])
+                trs.sort(key=area, reverse=True)
+                frame.meta["bbox"] = [int(v) for v in trs[0]["box"]]   # describe the largest person only
+                for t in trs[1:]:
+                    self.ctx.post_output(frame, None, persons=[{k: "unknown" for k in ATTRS}], parse_ok=True,
+                                         error=f"stub: logged, not described (extra track {t['tid']})")
         with self._cv:
             if self.capacity == 0:
                 if self._busy or self._q:
@@ -95,6 +104,9 @@ class QueuedVLMPipeline:
                     return False
                 evicted = self._q.popleft()
                 self.ctx.drop(evicted, "evicted_oldest")
+                if __import__("os").environ.get("STUB_RECORDS") == "1":   # STUB_RECORDS: logged, not described
+                    self.ctx.post_output(evicted, None, persons=[{k: "unknown" for k in ATTRS}],
+                                         parse_ok=True, error="stub: logged, not described")
             frame.meta["t_enqueue"] = now()
             self._q.append(frame)
             n = len(self._q)
@@ -322,7 +334,7 @@ class LlamaServerVLM(QueuedVLMPipeline):
         img = {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
         if self.layout == "system":
             messages = [{"role": "system", "content": self.prompt},
-                        {"role": "user", "content": [img, {"type": "text", "text": self.USER_TEXT}]}]
+                        {"role": "user", "content": [img, {"type": "text", "text": __import__("os").environ.get("USER_TEXT", self.USER_TEXT)}]}]  # USER_TEXT_ENV
         else:
             messages = [{"role": "user", "content": [img, {"type": "text", "text": self.prompt}]}]
         body = {"messages": messages, "max_tokens": self.max_tokens, "temperature": 0,

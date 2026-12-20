@@ -1,0 +1,412 @@
+{
+ "ttp": [
+  {
+   "gate_ms": 41.505,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 1.0,
+   "encode_prefill_ms": 2309.654,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5776.872,
+   "post_s": 0.00056,
+   "visit_id": 0,
+   "subject_id": "0013",
+   "start_s": 5.5,
+   "ttp_media_s": 7.8847236370020255,
+   "capture_delay_s": -0.2333333333333334,
+   "pipeline_delay_media_s": 8.11805697033536,
+   "pipeline_delay_wall_s": 8.13467006800056
+  },
+  {
+   "gate_ms": 41.102,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 0.78,
+   "encode_prefill_ms": 2317.181,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5726.828,
+   "post_s": 0.0003,
+   "visit_id": 1,
+   "subject_id": "0002",
+   "start_s": 26.433,
+   "ttp_media_s": 7.907607496000303,
+   "capture_delay_s": -0.1663333333333341,
+   "pipeline_delay_media_s": 8.073940829333637,
+   "pipeline_delay_wall_s": 8.09055082699706
+  },
+  {
+   "gate_ms": 62.945,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 1.1,
+   "encode_prefill_ms": 2657.65,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5672.037,
+   "post_s": 0.0002,
+   "visit_id": 3,
+   "subject_id": "0009",
+   "start_s": 58.1,
+   "ttp_media_s": 8.799409528999966,
+   "capture_delay_s": 0.3999999999999986,
+   "pipeline_delay_media_s": 8.399409528999968,
+   "pipeline_delay_wall_s": 8.39935256699755
+  },
+  {
+   "gate_ms": 40.931,
+   "queue_wait_s": 0.0027,
+   "prep_ms": 0.87,
+   "encode_prefill_ms": 2689.505,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5604.914,
+   "post_s": 0.0002,
+   "visit_id": 4,
+   "subject_id": "0022",
+   "start_s": 84.9,
+   "ttp_media_s": 7.943159620002547,
+   "capture_delay_s": -0.4000000000000057,
+   "pipeline_delay_media_s": 8.343159620002552,
+   "pipeline_delay_wall_s": 8.343096009000874
+  },
+  {
+   "gate_ms": 40.737,
+   "queue_wait_s": 0.003,
+   "prep_ms": 0.85,
+   "encode_prefill_ms": 2301.789,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5688.525,
+   "post_s": 0.00022,
+   "visit_id": 5,
+   "subject_id": "0024",
+   "start_s": 120.733,
+   "ttp_media_s": 8.80580468900024,
+   "capture_delay_s": 0.7669999999999959,
+   "pipeline_delay_media_s": 8.038804689000244,
+   "pipeline_delay_wall_s": 8.038782675997936
+  },
+  {
+   "gate_ms": 41.092,
+   "queue_wait_s": 0.0026,
+   "prep_ms": 0.65,
+   "encode_prefill_ms": 2311.105,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5486.723,
+   "post_s": 0.0002,
+   "visit_id": 7,
+   "subject_id": "0009",
+   "start_s": 167.567,
+   "ttp_media_s": 8.279055789002996,
+   "capture_delay_s": 0.4329999999999927,
+   "pipeline_delay_media_s": 7.846055789003003,
+   "pipeline_delay_wall_s": 7.845999621000374
+  },
+  {
+   "gate_ms": 41.095,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 0.75,
+   "encode_prefill_ms": 2292.564,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5572.866,
+   "post_s": 0.00021,
+   "visit_id": 8,
+   "subject_id": "0004",
+   "start_s": 189.567,
+   "ttp_media_s": 7.594314971002859,
+   "capture_delay_s": -0.30033333333332735,
+   "pipeline_delay_media_s": 7.894648304336187,
+   "pipeline_delay_wall_s": 7.911259431999497
+  },
+  {
+   "gate_ms": 41.008,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 0.76,
+   "encode_prefill_ms": 2675.043,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5593.919,
+   "post_s": 0.00022,
+   "visit_id": 9,
+   "subject_id": "0002",
+   "start_s": 227.067,
+   "ttp_media_s": 8.001277116002711,
+   "capture_delay_s": -0.3336666666666872,
+   "pipeline_delay_media_s": 8.334943782669399,
+   "pipeline_delay_wall_s": 8.318219676999433
+  },
+  {
+   "gate_ms": 40.737,
+   "queue_wait_s": 0.0029,
+   "prep_ms": 0.9,
+   "encode_prefill_ms": 2654.131,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5452.869,
+   "post_s": 0.00024,
+   "visit_id": 10,
+   "subject_id": "0004",
+   "start_s": 246.767,
+   "ttp_media_s": 7.888932716999818,
+   "capture_delay_s": -0.2669999999999959,
+   "pipeline_delay_media_s": 8.155932716999814,
+   "pipeline_delay_wall_s": 8.155878517998644
+  },
+  {
+   "gate_ms": 40.786,
+   "queue_wait_s": 0.0029,
+   "prep_ms": 0.69,
+   "encode_prefill_ms": 2692.193,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5629.326,
+   "post_s": 0.00021,
+   "visit_id": 11,
+   "subject_id": "0002",
+   "start_s": 265.6,
+   "ttp_media_s": 8.270065164002858,
+   "capture_delay_s": -0.10000000000002274,
+   "pipeline_delay_media_s": 8.370065164002881,
+   "pipeline_delay_wall_s": 8.370010594000632
+  }
+ ],
+ "queue_series": [
+  [
+   0.0007430140030919574,
+   0
+  ],
+  [
+   5.291718759002833,
+   1
+  ],
+  [
+   5.291774148001423,
+   0
+  ],
+  [
+   8.599584969000716,
+   1
+  ],
+  [
+   13.384869285000605,
+   0
+  ],
+  [
+   26.29130935500143,
+   1
+  ],
+  [
+   26.291367206002178,
+   0
+  ],
+  [
+   58.56319144000008,
+   1
+  ],
+  [
+   58.563272532002884,
+   0
+  ],
+  [
+   84.54112617000283,
+   1
+  ],
+  [
+   84.54384070700326,
+   0
+  ],
+  [
+   121.54090624700257,
+   1
+  ],
+  [
+   121.54385233799985,
+   0
+  ],
+  [
+   168.04129485100202,
+   1
+  ],
+  [
+   168.0438427959998,
+   0
+  ],
+  [
+   189.29129940300118,
+   1
+  ],
+  [
+   189.29135471700283,
+   0
+  ],
+  [
+   226.79121931400005,
+   1
+  ],
+  [
+   226.791277499,
+   0
+  ],
+  [
+   246.54092899800162,
+   1
+  ],
+  [
+   246.5438429010028,
+   0
+  ],
+  [
+   265.54098514200086,
+   1
+  ],
+  [
+   265.5438429160022,
+   0
+  ]
+ ],
+ "duplicates": [
+  {
+   "visit_id": 0,
+   "record_id": 1,
+   "frame_media_ts": 8.5
+  }
+ ],
+ "false_records": [],
+ "visits": [
+  {
+   "visit_id": 0,
+   "subject_id": "0013",
+   "portal": "P2",
+   "start_s": 5.5,
+   "end_s": 8.467,
+   "entry_ids": [
+    "e001"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 1,
+   "subject_id": "0002",
+   "portal": "P2",
+   "start_s": 26.433,
+   "end_s": 28.4,
+   "entry_ids": [
+    "e002"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 2,
+   "subject_id": "0006",
+   "portal": "P2",
+   "start_s": 42.733,
+   "end_s": 45.6,
+   "entry_ids": [
+    "e003"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 3,
+   "subject_id": "0009",
+   "portal": "P2",
+   "start_s": 58.1,
+   "end_s": 61.7,
+   "entry_ids": [
+    "e004"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 4,
+   "subject_id": "0022",
+   "portal": "P2",
+   "start_s": 84.9,
+   "end_s": 108.733,
+   "entry_ids": [
+    "e005",
+    "e006"
+   ],
+   "n_passes": 2
+  },
+  {
+   "visit_id": 5,
+   "subject_id": "0024",
+   "portal": "P2",
+   "start_s": 120.733,
+   "end_s": 125.633,
+   "entry_ids": [
+    "e007"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 6,
+   "subject_id": "0006",
+   "portal": "P2",
+   "start_s": 144.133,
+   "end_s": 146.467,
+   "entry_ids": [
+    "e008"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 7,
+   "subject_id": "0009",
+   "portal": "P2",
+   "start_s": 167.567,
+   "end_s": 170.933,
+   "entry_ids": [
+    "e009"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 8,
+   "subject_id": "0004",
+   "portal": "P2",
+   "start_s": 189.567,
+   "end_s": 215.833,
+   "entry_ids": [
+    "e010",
+    "e011"
+   ],
+   "n_passes": 2
+  },
+  {
+   "visit_id": 9,
+   "subject_id": "0002",
+   "portal": "P2",
+   "start_s": 227.067,
+   "end_s": 229.4,
+   "entry_ids": [
+    "e012"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 10,
+   "subject_id": "0004",
+   "portal": "P2",
+   "start_s": 246.767,
+   "end_s": 248.9,
+   "entry_ids": [
+    "e013"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 11,
+   "subject_id": "0002",
+   "portal": "P2",
+   "start_s": 265.6,
+   "end_s": 268.733,
+   "entry_ids": [
+    "e014"
+   ],
+   "n_passes": 1
+  }
+ ]
+}

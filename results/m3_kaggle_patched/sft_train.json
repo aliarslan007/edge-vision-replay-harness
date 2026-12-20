@@ -1,0 +1,318 @@
+[
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_00975.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"yellow\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_01495.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_01885.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_02600.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"unknown\",\"outerwear\":\"yes\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_03575.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_04225.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_05330.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_06110.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_06630.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"green\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_07410.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_08320.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"brown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_09035.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_10465.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_10855.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P1E_base_11570.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_00216.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"red\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_00720.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_00792.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"brown\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_01440.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"brown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_02952.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_03384.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"brown\",\"outerwear\":\"yes\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_03456.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_03960.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_04680.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_05328.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_05760.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_05832.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_06408.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_06480.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_07200.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_07272.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_07920.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_09360.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_10080.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"brown\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_10800.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_11448.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"white\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_11520.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_12240.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"brown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_12744.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2E_base_12816.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_00189.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_00252.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_00630.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_00693.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_00756.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"unknown\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_01134.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_01575.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_02079.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_02142.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_02646.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_02709.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_03402.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_03465.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_03906.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_03969.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_04599.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_04662.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_04725.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"red\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_05166.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"brown\",\"outerwear\":\"yes\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_05229.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"purple\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_05922.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_05985.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_06174.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"red\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_06363.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_06426.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_06993.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_07056.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"yes\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_07623.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_07686.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"yes\",\"bag\":\"no\",\"glasses\":\"yes\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_07875.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"red\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_08064.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"red\",\"lower_color\":\"black\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_08190.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_08253.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"unknown\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_08694.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_09324.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"grey\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_09387.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"blue\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_10080.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_10584.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"white\",\"lower_color\":\"grey\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ },
+ {
+  "image": "/kaggle/working/a2_p4/train_crops/dev_P2L_base_11277.jpg",
+  "target": "{\"persons\":[{\"upper_color\":\"black\",\"lower_color\":\"blue\",\"outerwear\":\"no\",\"bag\":\"no\",\"glasses\":\"no\"}]}"
+ }
+]
