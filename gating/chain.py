@@ -37,7 +37,7 @@ def make_gate(threshold=None, frame_shape=(600, 800)):
     conf = float(threshold) if threshold is not None else _env("GATE_CONF", float, 0.35)
     cfg = GateConfig(conf=conf, motion_thr=_env("GATE_MOTION", float, 0.003), min_box_area=_env("GATE_MIN_AREA", float, 0.01),
                      min_hits=_env("GATE_MIN_HITS", int, 2), visit_window_s=_env("GATE_VISIT_WINDOW", float, 0.0),
-                     reid_thr=_env("GATE_REID", float, None), settle_s=_env("GATE_SETTLE", float, 0.0))
+                     reid_thr=_env("GATE_REID", float, None), settle_s=_env("GATE_SETTLE", float, 0.0), reid_window_s=_env("GATE_REID_WINDOW", float, 30.0))
     spec = os.environ.get("GATE_DETECTOR_SPEC")
     if spec:
         mod, _, cls = spec.partition(":")

@@ -1,0 +1,30 @@
+{
+ "gain_looked_for": "fewer output tokens, shorter decode, equal accuracy",
+ "base": {
+  "crops": 42,
+  "attr_accuracy": 0.7865,
+  "attrs_scored": 192,
+  "hallucination_rate": 0.1714,
+  "hallucinations": 18,
+  "absent_cases": 105,
+  "invalid_outputs": 0,
+  "median_output_tokens": 41.0,
+  "median_wall_s": 0.8125,
+  "name": "base_Q8_0_enc_Q8_0"
+ },
+ "lora": {
+  "crops": 42,
+  "attr_accuracy": 0.8854,
+  "attrs_scored": 192,
+  "hallucination_rate": 0.019,
+  "hallucinations": 2,
+  "absent_cases": 105,
+  "invalid_outputs": 0,
+  "median_output_tokens": 29.0,
+  "median_wall_s": 0.3465,
+  "name": "lora_Q8_0_enc_Q8_0"
+ },
+ "delta_accuracy": 0.0989,
+ "delta_hallucination": -0.1524,
+ "delta_output_tokens": -12.0
+}

@@ -1,0 +1,35 @@
+[L17_crowd] started 03:15:07  throttled before: throttled=0x0
+replay finished: {'frames': 262, 'dropped': 0, 'late': 0, 'drained': True}
+[1.0x, 4.0 fps] recall 0.16 | dup/h 275.4 false/h 0.0 invalid 0 | TTP median 7.1 s p90 16.7 s | attr acc n/a halluc n/a | dropped 5/262 | duty 0.91 | max queue 1
+[L17_crowd] finished 03:16:24 (exit 0)  throttled after: throttled=0x0
+
+===== L17_crowd  (runs/L17_crowd) =====
+Entry recall                         0.16
+Visits caught                        8 of 50
+Duplicates / h                       275.4
+False records / h                    0.0
+Invalid outputs                      0
+Time-to-post median (s)              7.1
+TTP looks unbounded?                 True
+Attribute accuracy                   —
+Hallucination rate                   —
+VLM duty cycle                       0.91
+Dropped frames                       5 of 262
+Late frames (must be 0)              0
+Max queue length                     1
+VLM calls / records                  8 / 13
+Service time per call, median (s)    8.4
+  prompt tokens (median)             35.50
+  cache_n reused (median)            148.00
+  encoder+prefill (s, median)        2.4
+  decode (s, median)                 6.0
+Peak llama-server RSS (GB)           2.59
+Peak system used memory (GB)         1.03
+Mean power over run (W)              5.52
+Energy per VLM call (kJ, median)     0.05
+Run energy per posted record (kJ)    0.03
+Max temp (C)                         62.6
+Throttled flags                      0x0
+Run time (min)                       1.2
+Stream length (s)                    65.4
+(saved to runs/L17_crowd/lineage_row.json)

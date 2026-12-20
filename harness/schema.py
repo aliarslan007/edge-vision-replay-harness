@@ -154,6 +154,12 @@ def parse_vlm_output(text: str) -> tuple[list[dict], bool, str]:
     an empty list with parse_ok True means "the model saw nobody".
     """
     obj, err = _find_json(_strip_thinking(text or ""))
+    if obj is None:                                   # L13: key=value answer
+        import re as _re
+        _KV_RE = _re.compile(r"upper(?:_color)?=(\S+)\s+lower(?:_color)?=(\S+)\s+outerwear=(\S+)\s+bag=(\S+)\s+glasses=(\S+)")
+        m = _KV_RE.search(_strip_thinking(text or ""))
+        if m:
+            obj = {"persons": [dict(zip(["upper_color", "lower_color", "outerwear", "bag", "glasses"], m.groups()))]}
     if obj is None:
         return [], False, err
     if isinstance(obj, dict) and "persons" in obj:

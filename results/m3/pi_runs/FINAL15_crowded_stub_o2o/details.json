@@ -1,0 +1,1348 @@
+{
+ "ttp": [
+  {
+   "gate_ms": 54.441,
+   "queue_wait_s": 0.0001,
+   "prep_ms": 1.07,
+   "encode_prefill_ms": 2304.433,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 6065.588,
+   "post_s": 0.00057,
+   "visit_id": 0,
+   "subject_id": "crowd_P2E_S5_C2.1_0",
+   "start_s": 5.5,
+   "ttp_media_s": 8.432552397000109,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 8.432552397000109,
+   "pipeline_delay_wall_s": 8.432496041998093
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 1,
+   "subject_id": "crowd_P2E_S5_C2.1_1",
+   "start_s": 6.5,
+   "ttp_media_s": 1.0997056830019574,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 1.0997056830019574,
+   "pipeline_delay_wall_s": 1.099627450999833
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 2,
+   "subject_id": "crowd_P2E_S5_C2.1_2",
+   "start_s": 7.5,
+   "ttp_media_s": 0.3451956790013355,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 0.3451956790013355,
+   "pipeline_delay_wall_s": 0.3450668660007068
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 3,
+   "subject_id": "crowd_P2E_S5_C2.1_3",
+   "start_s": 7.5,
+   "ttp_media_s": 1.0956058880001365,
+   "capture_delay_s": 0.2333333333333334,
+   "pipeline_delay_media_s": 0.8622725546668031,
+   "pipeline_delay_wall_s": 0.844564144998003
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 4,
+   "subject_id": "crowd_P2E_S5_C2.1_4",
+   "start_s": 8.5,
+   "ttp_media_s": 0.8473110449995147,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 0.8473110449995147,
+   "pipeline_delay_wall_s": 0.8471814659969823
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 5,
+   "subject_id": "crowd_P2E_S5_C2.1_5",
+   "start_s": 9.0,
+   "ttp_media_s": 1.097941047999484,
+   "capture_delay_s": 0.2666666666666675,
+   "pipeline_delay_media_s": 0.8312743813328165,
+   "pipeline_delay_wall_s": 0.8478163289983058
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 6,
+   "subject_id": "crowd_P2E_S5_C2.1_6",
+   "start_s": 9.5,
+   "ttp_media_s": 2.1243528250015515,
+   "capture_delay_s": 0.7666666666666675,
+   "pipeline_delay_media_s": 1.357686158334884,
+   "pipeline_delay_wall_s": 1.3742335419992742
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 7,
+   "subject_id": "crowd_P2E_S5_C2.1_7",
+   "start_s": 10.0,
+   "ttp_media_s": 0.3469454090009094,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 0.3469454090009094,
+   "pipeline_delay_wall_s": 0.3468401600002835
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 9,
+   "subject_id": "crowd_P2E_S5_C2.1_9",
+   "start_s": 11.5,
+   "ttp_media_s": 1.3548007710014645,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 1.3548007710014645,
+   "pipeline_delay_wall_s": 1.350922083001933
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 10,
+   "subject_id": "crowd_P2E_S5_C2.1_10",
+   "start_s": 12.5,
+   "ttp_media_s": 0.6001051780003763,
+   "capture_delay_s": 0.2333333333333325,
+   "pipeline_delay_media_s": 0.3667718446670438,
+   "pipeline_delay_wall_s": 0.3499741419982456
+  },
+  {
+   "gate_ms": 99.362,
+   "queue_wait_s": 0.8322,
+   "prep_ms": 7.19,
+   "encode_prefill_ms": 2283.305,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 6108.68,
+   "post_s": 0.00034,
+   "visit_id": 11,
+   "subject_id": "crowd_P2E_S5_C2.1_11",
+   "start_s": 13.0,
+   "ttp_media_s": 9.336594084001263,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 9.336594084001263,
+   "pipeline_delay_wall_s": 9.33644681000078
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 12,
+   "subject_id": "crowd_P2E_S5_C2.1_12",
+   "start_s": 13.5,
+   "ttp_media_s": 2.8505838839992066,
+   "capture_delay_s": 2.0,
+   "pipeline_delay_media_s": 0.8505838839992066,
+   "pipeline_delay_wall_s": 0.8505000199984352
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 13,
+   "subject_id": "crowd_P2E_S5_C2.1_13",
+   "start_s": 15.0,
+   "ttp_media_s": 0.5721553629991831,
+   "capture_delay_s": 0.2666666666666675,
+   "pipeline_delay_media_s": 0.30548869633251563,
+   "pipeline_delay_wall_s": 0.3220490709973092
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 14,
+   "subject_id": "crowd_P2E_S5_C2.1_14",
+   "start_s": 16.0,
+   "ttp_media_s": 0.6072255060025782,
+   "capture_delay_s": 0.2666666666666657,
+   "pipeline_delay_media_s": 0.34055883933591247,
+   "pipeline_delay_wall_s": 0.3571044640011678
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 15,
+   "subject_id": "crowd_P2E_S5_C2.1_15",
+   "start_s": 16.5,
+   "ttp_media_s": 0.35324695899907965,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 0.35324695899907965,
+   "pipeline_delay_wall_s": 0.3531383809968247
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 16,
+   "subject_id": "crowd_P2E_S5_C2.1_16",
+   "start_s": 16.5,
+   "ttp_media_s": 1.6019275950020528,
+   "capture_delay_s": 0.23333333333333428,
+   "pipeline_delay_media_s": 1.3685942616687186,
+   "pipeline_delay_wall_s": 1.351761002002604
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 17,
+   "subject_id": "crowd_P2E_S5_C2.1_17",
+   "start_s": 17.5,
+   "ttp_media_s": 3.1005735930011724,
+   "capture_delay_s": 0.7666666666666657,
+   "pipeline_delay_media_s": 2.3339069263345067,
+   "pipeline_delay_wall_s": 2.350441917998978
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 18,
+   "subject_id": "crowd_P2E_S5_C2.1_18",
+   "start_s": 18.0,
+   "ttp_media_s": 0.35009596700183465,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 0.35009596700183465,
+   "pipeline_delay_wall_s": 0.34998251300203265
+  },
+  {
+   "gate_ms": 100.256,
+   "queue_wait_s": 1.7361,
+   "prep_ms": 1.96,
+   "encode_prefill_ms": 4817.641,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5651.892,
+   "post_s": 0.00029,
+   "visit_id": 21,
+   "subject_id": "crowd_P2E_S5_C2.1_21",
+   "start_s": 20.5,
+   "ttp_media_s": 12.313915476999682,
+   "capture_delay_s": 0.0,
+   "pipeline_delay_media_s": 12.313915476999682,
+   "pipeline_delay_wall_s": 12.313773855999898
+  },
+  {
+   "gate_ms": 50.405,
+   "queue_wait_s": 10.0135,
+   "prep_ms": 0.66,
+   "encode_prefill_ms": 2267.397,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5736.394,
+   "post_s": 0.00021,
+   "visit_id": 23,
+   "subject_id": "crowd_P2E_S5_C2.1_23",
+   "start_s": 22.5,
+   "ttp_media_s": 18.32261559700055,
+   "capture_delay_s": 0.23333333333333428,
+   "pipeline_delay_media_s": 18.089282263667215,
+   "pipeline_delay_wall_s": 18.072541860001365
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 24,
+   "subject_id": "crowd_P2L_S5_C2.1_24",
+   "start_s": 39.033,
+   "ttp_media_s": 1.3097454140000906,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 0.8427454140000918,
+   "pipeline_delay_wall_s": 0.8426016599987634
+  },
+  {
+   "gate_ms": 92.232,
+   "queue_wait_s": 0.4796,
+   "prep_ms": 1.63,
+   "encode_prefill_ms": 4112.868,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 6052.26,
+   "post_s": 0.0002,
+   "visit_id": 25,
+   "subject_id": "crowd_P2L_S5_C2.1_25",
+   "start_s": 40.033,
+   "ttp_media_s": 10.961061706001956,
+   "capture_delay_s": 0.23366666666666447,
+   "pipeline_delay_media_s": 10.727395039335292,
+   "pipeline_delay_wall_s": 10.743967359001545
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 27,
+   "subject_id": "crowd_P2L_S5_C2.1_27",
+   "start_s": 40.533,
+   "ttp_media_s": 2.0311154549994086,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 1.5641154549994098,
+   "pipeline_delay_wall_s": 1.5640209399971354
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 28,
+   "subject_id": "crowd_P2L_S5_C2.1_28",
+   "start_s": 41.033,
+   "ttp_media_s": 4.8170318440019315,
+   "capture_delay_s": 1.4669999999999987,
+   "pipeline_delay_media_s": 3.3500318440019328,
+   "pipeline_delay_wall_s": 3.3499603630007186
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 32,
+   "subject_id": "crowd_P2L_S5_C2.1_31",
+   "start_s": 45.2,
+   "ttp_media_s": 1.6516106240022026,
+   "capture_delay_s": 0.5333333333333314,
+   "pipeline_delay_media_s": 1.1182772906688712,
+   "pipeline_delay_wall_s": 1.1014828370025498
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 33,
+   "subject_id": "crowd_P2L_S5_C2.1_33",
+   "start_s": 46.033,
+   "ttp_media_s": 2.5734131109997094,
+   "capture_delay_s": 0.700333333333333,
+   "pipeline_delay_media_s": 1.8730797776663763,
+   "pipeline_delay_wall_s": 1.8562674679997144
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 36,
+   "subject_id": "crowd_P2L_S5_C2.1_36",
+   "start_s": 47.533,
+   "ttp_media_s": 2.0681710660022787,
+   "capture_delay_s": 1.4669999999999987,
+   "pipeline_delay_media_s": 0.60117106600228,
+   "pipeline_delay_wall_s": 0.6010573270032182
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 37,
+   "subject_id": "crowd_P2L_S5_C2.1_37",
+   "start_s": 48.033,
+   "ttp_media_s": 1.0672298870007495,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 0.6002298870007508,
+   "pipeline_delay_wall_s": 0.6001204870008223
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 38,
+   "subject_id": "crowd_P2L_S5_C2.1_38",
+   "start_s": 49.033,
+   "ttp_media_s": 0.8113721069997979,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 0.34437210699979914,
+   "pipeline_delay_wall_s": 0.3442577309979242
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 39,
+   "subject_id": "crowd_P2L_S5_C2.1_39",
+   "start_s": 49.533,
+   "ttp_media_s": 1.3588947890015248,
+   "capture_delay_s": 0.20033333333333303,
+   "pipeline_delay_media_s": 1.1585614556681918,
+   "pipeline_delay_wall_s": 1.1411579180021363
+  },
+  {
+   "gate_ms": 141.206,
+   "queue_wait_s": 0.1019,
+   "prep_ms": 1.06,
+   "encode_prefill_ms": 2682.864,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 6040.686,
+   "post_s": 0.00021,
+   "visit_id": 42,
+   "subject_id": "crowd_P2L_S5_C2.1_42",
+   "start_s": 50.533,
+   "ttp_media_s": 9.189508859002117,
+   "capture_delay_s": 0.20033333333333303,
+   "pipeline_delay_media_s": 8.989175525668784,
+   "pipeline_delay_wall_s": 8.972385684999608
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 43,
+   "subject_id": "crowd_P2L_S5_C2.1_43",
+   "start_s": 51.533,
+   "ttp_media_s": 2.569176725002208,
+   "capture_delay_s": 0.20033333333333303,
+   "pipeline_delay_media_s": 2.368843391668875,
+   "pipeline_delay_wall_s": 2.3521033819997683
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 45,
+   "subject_id": "crowd_P2L_S5_C2.1_45",
+   "start_s": 53.533,
+   "ttp_media_s": 1.0633745959998038,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 0.596374595999805,
+   "pipeline_delay_wall_s": 0.5962600309976551
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 46,
+   "subject_id": "crowd_P2L_S5_C2.1_46",
+   "start_s": 54.033,
+   "ttp_media_s": 0.8246137839991121,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 0.35761378399911337,
+   "pipeline_delay_wall_s": 0.3575086119999469
+  },
+  {
+   "gate_ms": null,
+   "queue_wait_s": null,
+   "prep_ms": null,
+   "encode_prefill_ms": null,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": null,
+   "post_s": null,
+   "visit_id": 47,
+   "subject_id": "crowd_P2L_S5_C2.1_47",
+   "start_s": 54.533,
+   "ttp_media_s": 2.0709016899994737,
+   "capture_delay_s": 0.20033333333333303,
+   "pipeline_delay_media_s": 1.8705683566661406,
+   "pipeline_delay_wall_s": 1.8537724739981059
+  },
+  {
+   "gate_ms": 103.314,
+   "queue_wait_s": 3.1183,
+   "prep_ms": 0.33,
+   "encode_prefill_ms": 3218.327,
+   "encode_ms": null,
+   "prefill_ms": null,
+   "decode_ms": 5250.745,
+   "post_s": 0.00023,
+   "visit_id": 48,
+   "subject_id": "crowd_P2L_S5_C2.1_48",
+   "start_s": 56.033,
+   "ttp_media_s": 12.163120624001195,
+   "capture_delay_s": 0.46699999999999875,
+   "pipeline_delay_media_s": 11.696120624001196,
+   "pipeline_delay_wall_s": 11.69600820100095
+  }
+ ],
+ "queue_series": [
+  [
+   0.0007494170022255275,
+   0
+  ],
+  [
+   5.55466569499913,
+   1
+  ],
+  [
+   5.554737287002354,
+   0
+  ],
+  [
+   6.564040052002383,
+   1
+  ],
+  [
+   7.600143326002581,
+   1
+  ],
+  [
+   7.845635711000796,
+   1
+  ],
+  [
+   8.595997198000987,
+   1
+  ],
+  [
+   9.347800854000525,
+   1
+  ],
+  [
+   10.098333710000588,
+   1
+  ],
+  [
+   10.347336201000871,
+   1
+  ],
+  [
+   11.624729467999714,
+   1
+  ],
+  [
+   12.855164710999816,
+   1
+  ],
+  [
+   13.100474802999088,
+   1
+  ],
+  [
+   13.932685153999046,
+   0
+  ],
+  [
+   15.311612307999894,
+   1
+  ],
+  [
+   15.57225765900148,
+   1
+  ],
+  [
+   16.350969472001452,
+   1
+  ],
+  [
+   16.60793233000004,
+   1
+  ],
+  [
+   16.85363910200249,
+   1
+  ],
+  [
+   18.102319330999308,
+   1
+  ],
+  [
+   18.350480796001648,
+   1
+  ],
+  [
+   20.60064914800023,
+   1
+  ],
+  [
+   22.33672195300096,
+   0
+  ],
+  [
+   22.800590368002304,
+   1
+  ],
+  [
+   32.81410149400108,
+   0
+  ],
+  [
+   39.59673525499966,
+   1
+  ],
+  [
+   40.34313385299902,
+   1
+  ],
+  [
+   40.82273824400181,
+   0
+  ],
+  [
+   41.09221339999931,
+   1
+  ],
+  [
+   42.56419376900158,
+   1
+  ],
+  [
+   45.850295230000484,
+   1
+  ],
+  [
+   46.85202011799993,
+   1
+  ],
+  [
+   48.606544517002476,
+   1
+  ],
+  [
+   49.100706880999496,
+   1
+  ],
+  [
+   49.60157217199958,
+   1
+  ],
+  [
+   49.844757473001664,
+   1
+  ],
+  [
+   50.89227517300242,
+   1
+  ],
+  [
+   50.99418470399905,
+   0
+  ],
+  [
+   51.80340931600222,
+   1
+  ],
+  [
+   54.102567108002404,
+   1
+  ],
+  [
+   54.596765517002495,
+   1
+  ],
+  [
+   54.8580561480012,
+   1
+  ],
+  [
+   56.604306109999015,
+   1
+  ],
+  [
+   59.72263080199991,
+   0
+  ]
+ ],
+ "duplicates": [],
+ "false_records": [],
+ "visits": [
+  {
+   "visit_id": 0,
+   "subject_id": "crowd_P2E_S5_C2.1_0",
+   "portal": "P2",
+   "start_s": 5.5,
+   "end_s": 7.5,
+   "entry_ids": [
+    "e001"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 1,
+   "subject_id": "crowd_P2E_S5_C2.1_1",
+   "portal": "P2",
+   "start_s": 6.5,
+   "end_s": 8.5,
+   "entry_ids": [
+    "e002"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 2,
+   "subject_id": "crowd_P2E_S5_C2.1_2",
+   "portal": "P2",
+   "start_s": 7.5,
+   "end_s": 9.5,
+   "entry_ids": [
+    "e003"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 3,
+   "subject_id": "crowd_P2E_S5_C2.1_3",
+   "portal": "P2",
+   "start_s": 7.5,
+   "end_s": 9.5,
+   "entry_ids": [
+    "e004"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 4,
+   "subject_id": "crowd_P2E_S5_C2.1_4",
+   "portal": "P2",
+   "start_s": 8.5,
+   "end_s": 10.5,
+   "entry_ids": [
+    "e005"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 5,
+   "subject_id": "crowd_P2E_S5_C2.1_5",
+   "portal": "P2",
+   "start_s": 9.0,
+   "end_s": 11.0,
+   "entry_ids": [
+    "e006"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 6,
+   "subject_id": "crowd_P2E_S5_C2.1_6",
+   "portal": "P2",
+   "start_s": 9.5,
+   "end_s": 11.5,
+   "entry_ids": [
+    "e007"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 7,
+   "subject_id": "crowd_P2E_S5_C2.1_7",
+   "portal": "P2",
+   "start_s": 10.0,
+   "end_s": 12.0,
+   "entry_ids": [
+    "e008"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 8,
+   "subject_id": "crowd_P2E_S5_C2.1_8",
+   "portal": "P2",
+   "start_s": 10.5,
+   "end_s": 12.5,
+   "entry_ids": [
+    "e009"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 9,
+   "subject_id": "crowd_P2E_S5_C2.1_9",
+   "portal": "P2",
+   "start_s": 11.5,
+   "end_s": 13.5,
+   "entry_ids": [
+    "e010"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 10,
+   "subject_id": "crowd_P2E_S5_C2.1_10",
+   "portal": "P2",
+   "start_s": 12.5,
+   "end_s": 14.5,
+   "entry_ids": [
+    "e011"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 11,
+   "subject_id": "crowd_P2E_S5_C2.1_11",
+   "portal": "P2",
+   "start_s": 13.0,
+   "end_s": 15.0,
+   "entry_ids": [
+    "e012"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 12,
+   "subject_id": "crowd_P2E_S5_C2.1_12",
+   "portal": "P2",
+   "start_s": 13.5,
+   "end_s": 15.5,
+   "entry_ids": [
+    "e013"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 13,
+   "subject_id": "crowd_P2E_S5_C2.1_13",
+   "portal": "P2",
+   "start_s": 15.0,
+   "end_s": 17.0,
+   "entry_ids": [
+    "e014"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 14,
+   "subject_id": "crowd_P2E_S5_C2.1_14",
+   "portal": "P2",
+   "start_s": 16.0,
+   "end_s": 18.0,
+   "entry_ids": [
+    "e015"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 15,
+   "subject_id": "crowd_P2E_S5_C2.1_15",
+   "portal": "P2",
+   "start_s": 16.5,
+   "end_s": 18.5,
+   "entry_ids": [
+    "e016"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 16,
+   "subject_id": "crowd_P2E_S5_C2.1_16",
+   "portal": "P2",
+   "start_s": 16.5,
+   "end_s": 18.5,
+   "entry_ids": [
+    "e017"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 17,
+   "subject_id": "crowd_P2E_S5_C2.1_17",
+   "portal": "P2",
+   "start_s": 17.5,
+   "end_s": 19.5,
+   "entry_ids": [
+    "e018"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 18,
+   "subject_id": "crowd_P2E_S5_C2.1_18",
+   "portal": "P2",
+   "start_s": 18.0,
+   "end_s": 20.0,
+   "entry_ids": [
+    "e019"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 19,
+   "subject_id": "crowd_P2E_S5_C2.1_19",
+   "portal": "P2",
+   "start_s": 18.5,
+   "end_s": 20.5,
+   "entry_ids": [
+    "e020"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 20,
+   "subject_id": "crowd_P2E_S5_C2.1_20",
+   "portal": "P2",
+   "start_s": 19.5,
+   "end_s": 21.5,
+   "entry_ids": [
+    "e021"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 21,
+   "subject_id": "crowd_P2E_S5_C2.1_21",
+   "portal": "P2",
+   "start_s": 20.5,
+   "end_s": 22.5,
+   "entry_ids": [
+    "e022"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 22,
+   "subject_id": "crowd_P2E_S5_C2.1_22",
+   "portal": "P2",
+   "start_s": 21.0,
+   "end_s": 23.0,
+   "entry_ids": [
+    "e023"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 23,
+   "subject_id": "crowd_P2E_S5_C2.1_23",
+   "portal": "P2",
+   "start_s": 22.5,
+   "end_s": 24.5,
+   "entry_ids": [
+    "e024"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 24,
+   "subject_id": "crowd_P2L_S5_C2.1_24",
+   "portal": "P2",
+   "start_s": 39.033,
+   "end_s": 41.033,
+   "entry_ids": [
+    "e025"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 25,
+   "subject_id": "crowd_P2L_S5_C2.1_25",
+   "portal": "P2",
+   "start_s": 40.033,
+   "end_s": 42.033,
+   "entry_ids": [
+    "e026"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 26,
+   "subject_id": "crowd_P2L_S5_C2.1_26",
+   "portal": "P2",
+   "start_s": 40.033,
+   "end_s": 42.033,
+   "entry_ids": [
+    "e027"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 27,
+   "subject_id": "crowd_P2L_S5_C2.1_27",
+   "portal": "P2",
+   "start_s": 40.533,
+   "end_s": 42.533,
+   "entry_ids": [
+    "e028"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 28,
+   "subject_id": "crowd_P2L_S5_C2.1_28",
+   "portal": "P2",
+   "start_s": 41.033,
+   "end_s": 43.033,
+   "entry_ids": [
+    "e029"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 29,
+   "subject_id": "crowd_P2L_S5_C2.1_29",
+   "portal": "P2",
+   "start_s": 43.033,
+   "end_s": 45.033,
+   "entry_ids": [
+    "e030"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 30,
+   "subject_id": "crowd_P2L_S5_C2.1_30",
+   "portal": "P2",
+   "start_s": 43.533,
+   "end_s": 45.533,
+   "entry_ids": [
+    "e031"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 31,
+   "subject_id": "crowd_P2L_S5_C2.1_32",
+   "portal": "P2",
+   "start_s": 45.033,
+   "end_s": 47.033,
+   "entry_ids": [
+    "e033"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 32,
+   "subject_id": "crowd_P2L_S5_C2.1_31",
+   "portal": "P2",
+   "start_s": 45.2,
+   "end_s": 47.2,
+   "entry_ids": [
+    "e032"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 33,
+   "subject_id": "crowd_P2L_S5_C2.1_33",
+   "portal": "P2",
+   "start_s": 46.033,
+   "end_s": 48.033,
+   "entry_ids": [
+    "e034"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 34,
+   "subject_id": "crowd_P2L_S5_C2.1_34",
+   "portal": "P2",
+   "start_s": 46.033,
+   "end_s": 48.033,
+   "entry_ids": [
+    "e035"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 35,
+   "subject_id": "crowd_P2L_S5_C2.1_35",
+   "portal": "P2",
+   "start_s": 47.033,
+   "end_s": 49.033,
+   "entry_ids": [
+    "e036"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 36,
+   "subject_id": "crowd_P2L_S5_C2.1_36",
+   "portal": "P2",
+   "start_s": 47.533,
+   "end_s": 49.533,
+   "entry_ids": [
+    "e037"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 37,
+   "subject_id": "crowd_P2L_S5_C2.1_37",
+   "portal": "P2",
+   "start_s": 48.033,
+   "end_s": 50.033,
+   "entry_ids": [
+    "e038"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 38,
+   "subject_id": "crowd_P2L_S5_C2.1_38",
+   "portal": "P2",
+   "start_s": 49.033,
+   "end_s": 51.033,
+   "entry_ids": [
+    "e039"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 39,
+   "subject_id": "crowd_P2L_S5_C2.1_39",
+   "portal": "P2",
+   "start_s": 49.533,
+   "end_s": 51.533,
+   "entry_ids": [
+    "e040"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 40,
+   "subject_id": "crowd_P2L_S5_C2.1_40",
+   "portal": "P2",
+   "start_s": 49.533,
+   "end_s": 51.533,
+   "entry_ids": [
+    "e041"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 41,
+   "subject_id": "crowd_P2L_S5_C2.1_41",
+   "portal": "P2",
+   "start_s": 50.033,
+   "end_s": 52.033,
+   "entry_ids": [
+    "e042"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 42,
+   "subject_id": "crowd_P2L_S5_C2.1_42",
+   "portal": "P2",
+   "start_s": 50.533,
+   "end_s": 52.533,
+   "entry_ids": [
+    "e043"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 43,
+   "subject_id": "crowd_P2L_S5_C2.1_43",
+   "portal": "P2",
+   "start_s": 51.533,
+   "end_s": 53.533,
+   "entry_ids": [
+    "e044"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 44,
+   "subject_id": "crowd_P2L_S5_C2.1_44",
+   "portal": "P2",
+   "start_s": 52.033,
+   "end_s": 54.033,
+   "entry_ids": [
+    "e045"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 45,
+   "subject_id": "crowd_P2L_S5_C2.1_45",
+   "portal": "P2",
+   "start_s": 53.533,
+   "end_s": 55.533,
+   "entry_ids": [
+    "e046"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 46,
+   "subject_id": "crowd_P2L_S5_C2.1_46",
+   "portal": "P2",
+   "start_s": 54.033,
+   "end_s": 56.033,
+   "entry_ids": [
+    "e047"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 47,
+   "subject_id": "crowd_P2L_S5_C2.1_47",
+   "portal": "P2",
+   "start_s": 54.533,
+   "end_s": 56.533,
+   "entry_ids": [
+    "e048"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 48,
+   "subject_id": "crowd_P2L_S5_C2.1_48",
+   "portal": "P2",
+   "start_s": 56.033,
+   "end_s": 58.033,
+   "entry_ids": [
+    "e049"
+   ],
+   "n_passes": 1
+  },
+  {
+   "visit_id": 49,
+   "subject_id": "crowd_P2L_S5_C2.1_49",
+   "portal": "P2",
+   "start_s": 56.033,
+   "end_s": 58.033,
+   "entry_ids": [
+    "e050"
+   ],
+   "n_passes": 1
+  }
+ ]
+}

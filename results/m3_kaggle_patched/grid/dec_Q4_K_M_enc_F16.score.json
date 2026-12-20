@@ -1,0 +1,15 @@
+{
+ "crops": 42,
+ "attr_accuracy": 0.7344,
+ "attrs_scored": 192,
+ "hallucination_rate": 0.1619,
+ "hallucinations": 17,
+ "absent_cases": 105,
+ "invalid_outputs": 0,
+ "median_output_tokens": 40.0,
+ "median_wall_s": 0.8654999999999999,
+ "name": "dec_Q4_K_M_enc_F16",
+ "group": "decoder_sweep_enc_F16",
+ "decoder": "qwen3.5-2b-q4_k_m.gguf",
+ "encoder": "mmproj-qwen3.5-2b-f16.gguf"
+}

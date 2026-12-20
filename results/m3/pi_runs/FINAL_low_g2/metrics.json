@@ -1,0 +1,243 @@
+{
+  "run": {
+    "speed": 1.0,
+    "sample_fps": 4.0,
+    "scored_stream_s": 273.83,
+    "run_wall_s": 274.0002936290002,
+    "pipeline": {
+      "name": "llama_server",
+      "capacity": 1,
+      "drop_policy": "drop_oldest",
+      "gated": true,
+      "crop": true,
+      "res": 224,
+      "url": "http://127.0.0.1:8080",
+      "max_tokens": 2048,
+      "layout": "system",
+      "cache_prompt": true,
+      "thinking": false,
+      "resize_long_side": 224,
+      "prompt": "Describe every person visible in this image. Answer with JSON only, in the form {\"persons\": [{\"upper_color\": ..., \"lower_color\": ..., \"outerwear\": ..., \"bag\": ..., \"glasses\": ...}]}. Colours are the dominant colour of the garment, one of: black, white, grey, red, orange, yellow, green, blue, purple, pink, brown. outerwear, bag, glasses: \"yes\" or \"no\". Outerwear means a jacket, coat, hoodie, cardigan or blazer worn over another top. Bag means any bag or backpack carried or worn. Use \"unknown\" if you cannot tell. If nobody is visible answer {\"persons\": []}.",
+      "extra": {
+        "grammar": "root ::= \"{\\\"persons\\\":[\" person (\",\" person)* \"]}\"\nperson ::= \"{\\\"upper_color\\\":\" color \",\\\"lower_color\\\":\" color \",\\\"outerwear\\\":\" yn \",\\\"bag\\\":\" yn \",\\\"glasses\\\":\" yn \"}\"\ncolor ::= (\"\\\"black\\\"\" | \"\\\"white\\\"\" | \"\\\"grey\\\"\" | \"\\\"red\\\"\" | \"\\\"orange\\\"\" | \"\\\"yellow\\\"\" | \"\\\"green\\\"\" | \"\\\"blue\\\"\" | \"\\\"purple\\\"\" | \"\\\"pink\\\"\" | \"\\\"brown\\\"\" | \"\\\"unknown\\\"\")\nyn ::= (\"\\\"yes\\\"\" | \"\\\"no\\\"\" | \"\\\"unknown\\\"\")"
+      }
+    },
+    "source": {
+      "type": "VideoFileSource",
+      "native_fps": 30.0,
+      "duration_s": 273.8333333333333,
+      "path": "streams/lowlight_g2.mp4"
+    },
+    "meta": {
+      "tag": "FINAL_low_g2",
+      "argv": [
+        "--source",
+        "streams/lowlight_g2.mp4",
+        "--gt",
+        "streams/lowlight_g2.gt.json",
+        "--labels",
+        "streams/labels.json",
+        "--pipeline",
+        "llama",
+        "--speed",
+        "1",
+        "--prompt-file",
+        "prompts/prompt_v2.txt",
+        "--layout",
+        "system",
+        "--cache-prompt",
+        "on",
+        "--thinking",
+        "off",
+        "--capacity",
+        "1",
+        "--drop-policy",
+        "drop_oldest",
+        "--sample-fps",
+        "4",
+        "--gate",
+        "on",
+        "--gate-spec",
+        "gating.chain:make_gate",
+        "--gate-threshold",
+        "0.25",
+        "--crop",
+        "on",
+        "--res",
+        "224",
+        "--extra",
+        "{\"grammar\": \"root ::= \\\"{\\\\\\\"persons\\\\\\\":[\\\" person (\\\",\\\" person)* \\\"]}\\\"\\nperson ::= \\\"{\\\\\\\"upper_color\\\\\\\":\\\" color \\\",\\\\\\\"lower_color\\\\\\\":\\\" color \\\",\\\\\\\"outerwear\\\\\\\":\\\" yn \\\",\\\\\\\"bag\\\\\\\":\\\" yn \\\",\\\\\\\"glasses\\\\\\\":\\\" yn \\\"}\\\"\\ncolor ::= (\\\"\\\\\\\"black\\\\\\\"\\\" | \\\"\\\\\\\"white\\\\\\\"\\\" | \\\"\\\\\\\"grey\\\\\\\"\\\" | \\\"\\\\\\\"red\\\\\\\"\\\" | \\\"\\\\\\\"orange\\\\\\\"\\\" | \\\"\\\\\\\"yellow\\\\\\\"\\\" | \\\"\\\\\\\"green\\\\\\\"\\\" | \\\"\\\\\\\"blue\\\\\\\"\\\" | \\\"\\\\\\\"purple\\\\\\\"\\\" | \\\"\\\\\\\"pink\\\\\\\"\\\" | \\\"\\\\\\\"brown\\\\\\\"\\\" | \\\"\\\\\\\"unknown\\\\\\\"\\\")\\nyn ::= (\\\"\\\\\\\"yes\\\\\\\"\\\" | \\\"\\\\\\\"no\\\\\\\"\\\" | \\\"\\\\\\\"unknown\\\\\\\"\\\")\"}",
+        "--out",
+        "runs/FINAL_low_g2",
+        "--tag",
+        "FINAL_low_g2"
+      ],
+      "gt": "streams/lowlight_g2.gt.json",
+      "labels": "streams/labels.json",
+      "interval_s": null,
+      "drain_timeout_s": "inf",
+      "max_tokens": 2048,
+      "extra": {
+        "grammar": "root ::= \"{\\\"persons\\\":[\" person (\",\" person)* \"]}\"\nperson ::= \"{\\\"upper_color\\\":\" color \",\\\"lower_color\\\":\" color \",\\\"outerwear\\\":\" yn \",\\\"bag\\\":\" yn \",\\\"glasses\\\":\" yn \"}\"\ncolor ::= (\"\\\"black\\\"\" | \"\\\"white\\\"\" | \"\\\"grey\\\"\" | \"\\\"red\\\"\" | \"\\\"orange\\\"\" | \"\\\"yellow\\\"\" | \"\\\"green\\\"\" | \"\\\"blue\\\"\" | \"\\\"purple\\\"\" | \"\\\"pink\\\"\" | \"\\\"brown\\\"\" | \"\\\"unknown\\\"\")\nyn ::= (\"\\\"yes\\\"\" | \"\\\"no\\\"\" | \"\\\"unknown\\\"\")"
+      }
+    },
+    "warning": null
+  },
+  "entries": {
+    "n_entries": 14,
+    "n_visits": 12,
+    "n_repeat_passes_merged": 2,
+    "entry_recall": 1.0,
+    "missed_visits": []
+  },
+  "records": {
+    "n_records": 13,
+    "n_valid": 13,
+    "n_invalid_outputs": 0,
+    "invalid_output_rate": 0.0,
+    "duplicates": 1,
+    "false_records": 0,
+    "duplicates_per_hour": 13.146842931745974,
+    "false_per_hour": 0.0,
+    "false_in_hard_negatives": {},
+    "meets_target_2_per_hour": false
+  },
+  "end_of_stream": {
+    "drain_timeout_s": Infinity,
+    "records_posted_after_stream_end": 0,
+    "frames_unfinished_at_end": 0,
+    "drain_wall_s": 0.00023209199935081415
+  },
+  "time_to_post": {
+    "n": 12,
+    "median_s": 8.104515037500732,
+    "p90_s": 8.59359461259999,
+    "max_s": 8.634823899001638,
+    "mean_s": 8.157075889751342,
+    "median_wall_s": 8.104515037500732,
+    "median_capture_delay_s": -0.2836666666666616,
+    "median_pipeline_delay_media_s": 8.29565641916804,
+    "growth": {
+      "slope_s_per_s": -0.0013480753690959522,
+      "first_third_median_s": 8.335826614500636,
+      "last_third_median_s": 7.9257953200004465,
+      "looks_unbounded": false
+    }
+  },
+  "attributes": {
+    "attribute_accuracy": 0.8909090909090909,
+    "n_labelled_attrs": 55,
+    "abstain_rate": 0.0,
+    "per_attribute_accuracy": {
+      "upper_color": 1.0,
+      "lower_color": 0.7777777777777778,
+      "outerwear": 0.6666666666666666,
+      "bag": 1.0,
+      "glasses": 1.0
+    },
+    "hallucination_rate": 0.03333333333333333,
+    "hallucinations": 1,
+    "absent_cases": 30,
+    "visits_without_labels": []
+  },
+  "frames": {
+    "offered": 1096,
+    "dropped": 0,
+    "drops_by_reason": {},
+    "drop_rate": 0.0,
+    "late_frames": 0
+  },
+  "vlm": {
+    "calls": 13,
+    "duty_cycle": 0.39600764286009627,
+    "truncated_calls": 0,
+    "failed_calls": 0,
+    "mean_call_wall_s": 8.346631570999588,
+    "per_call_means": {
+      "http_s": 8.34553846153846,
+      "prep_ms": 1.05,
+      "jpeg_bytes": 4983.384615384615,
+      "new_connection": 0.9230769230769231,
+      "prompt_n": 39.53846153846154,
+      "prompt_ms": 2748.4947692307687,
+      "cache_n": 148.0,
+      "predicted_n": 29.0,
+      "predicted_ms": 5592.700153846154
+    }
+  },
+  "gate": {
+    "checked": 1096,
+    "passed": 13,
+    "pass_rate": 0.011861313868613138,
+    "median_gate_ms": 7.939500000000001
+  },
+  "stages": {
+    "gate_ms": {
+      "n": 13,
+      "mean": 44.484769230769224,
+      "median": 41.26,
+      "p90": 58.027400000000014,
+      "max": 63.438
+    },
+    "queue_wait_s": {
+      "n": 13,
+      "mean": 0.001238461538461538,
+      "median": 0.0001,
+      "p90": 0.0036000000000000008,
+      "max": 0.004
+    },
+    "prep_ms": {
+      "n": 13,
+      "mean": 1.05,
+      "median": 1.0,
+      "p90": 1.328,
+      "max": 1.41
+    },
+    "http_s": {
+      "n": 13,
+      "mean": 8.34553846153846,
+      "median": 8.278,
+      "p90": 8.8648,
+      "max": 8.94
+    },
+    "encode_prefill_ms": {
+      "n": 13,
+      "mean": 2748.4947692307687,
+      "median": 2645.099,
+      "p90": 3294.517,
+      "max": 3336.916
+    },
+    "decode_ms": {
+      "n": 13,
+      "mean": 5592.700153846154,
+      "median": 5589.171,
+      "p90": 5711.9728000000005,
+      "max": 5747.597
+    },
+    "server_other_ms": {
+      "n": 13,
+      "mean": 4.343076923076924,
+      "median": 4.16,
+      "p90": 5.48,
+      "max": 6.13
+    },
+    "post_s": {
+      "n": 13,
+      "mean": 0.00027307692307692314,
+      "median": 0.00023,
+      "p90": 0.000346,
+      "max": 0.00058
+    },
+    "total_s": {
+      "n": 13,
+      "mean": 8.392753846153846,
+      "median": 8.3209,
+      "p90": 8.90924,
+      "max": 8.9848
+    }
+  },
+  "queue": {
+    "max_length": 1,
+    "time_avg_length": 5.920441287253889e-05
+  }
+}

@@ -1,0 +1,35 @@
+[FINAL_demo01] started 02:46:46  throttled before: throttled=0x0
+replay finished: {'frames': 1542, 'dropped': 0, 'late': 0, 'drained': True}
+[1.0x, 4.0 fps] recall 1.00 | dup/h 46.7 false/h 9.3 invalid 0 | TTP median 8.4 s p90 12.5 s | attr acc 1.00 halluc 0.00 | dropped 0/1542 | duty 0.43 | max queue 1
+[FINAL_demo01] finished 02:53:15 (exit 0)  throttled after: throttled=0x0
+
+===== FINAL_demo01  (runs/FINAL_demo01) =====
+Entry recall                         1.00
+Visits caught                        14 of 14
+Duplicates / h                       46.7
+False records / h                    9.3
+Invalid outputs                      0
+Time-to-post median (s)              8.4
+TTP looks unbounded?                 False
+Attribute accuracy                   1.00
+Hallucination rate                   0.00
+VLM duty cycle                       0.43
+Dropped frames                       0 of 1542
+Late frames (must be 0)              0
+Max queue length                     1
+VLM calls / records                  20 / 20
+Service time per call, median (s)    8.3
+  prompt tokens (median)             37.50
+  cache_n reused (median)            148.00
+  encoder+prefill (s, median)        2.5
+  decode (s, median)                 5.7
+Peak llama-server RSS (GB)           2.59
+Peak system used memory (GB)         1.03
+Mean power over run (W)              3.57
+Energy per VLM call (kJ, median)     0.05
+Run energy per posted record (kJ)    0.07
+Max temp (C)                         63.1
+Throttled flags                      0x0
+Run time (min)                       6.4
+Stream length (s)                    385.4
+(saved to runs/FINAL_demo01/lineage_row.json)
