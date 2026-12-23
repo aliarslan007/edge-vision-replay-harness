@@ -4,8 +4,8 @@
 CSVs, plots, power and memory logs), the 4-stream doorway runs, the L21 crowd run and the mixed-precision crop scores were
 stored only on the Raspberry Pi and were lost when the Pi was returned, before they had been copied off. The
 figures below are the summary results recorded at the time from the scoring/console output of each run. They were
-not re-generated. With the TA's agreement we report them here as they are. All runs up to L17, plus the crowd,
-low-light and demo_01 runs, are in `results/m3/pi_runs/` with full raw logs.
+not re-generated. Runs up to L11 and the crowd,
+low-light and demo_01 runs have full raw logs in `results/m3/pi_runs/`; L12–L17 have their lineage rows, power and memory logs.
 
 Hardware and runtime are the same as L14–L17: Raspberry Pi 5, llama.cpp commit 2392423,
 `taskset -c 1-3 llama-server -t 3 -np 1 -c 4096 --no-repack`, prompt v2, thinking off, `grammar_extra2.json`,

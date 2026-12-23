@@ -2,7 +2,7 @@
 # One-command demo on the Pi: llama-server + gate + VLM + live dashboard (+ jsonl log).
 # FINAL configuration (M3 doorway mode, run L17): LoRA Q8_0 decoder + Q8_0 encoder, prompt v2 + grammar_extra2.json,
 # detector threshold 0.25, visit window 3 s, re-ID 0.4, minimum box 0.034, PER_TRACK=1 STUB_RECORDS=1, queue 1, 4 fps, 224 px.
-# (README_M3.md lists the same settings.)  Override any of them with env vars, e.g. the old model:
+# The final config (L21: mix_mixer8 decoder + OSNet re-ID) is listed in README.md. Override any setting with env vars, e.g. the old model:
 #   MODEL=~/a2/models/qwen3.5-2b-bf16.gguf MMPROJ=~/a2/models/mmproj-qwen3.5-2b-f16.gguf THRESH=0.35 demo/run_demo.sh control
 #
 #   demo/run_demo.sh replay streams/demo_01.frames.txt streams/demo_01.gt.json    # recorded stream, scored
