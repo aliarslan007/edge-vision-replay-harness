@@ -20,12 +20,32 @@ import numpy as np
 from .core import Det, GateConfig, GateCore
 
 
+_REID = None
+_MEAN = np.array([0.485, 0.456, 0.406], np.float32)
+_STD = np.array([0.229, 0.224, 0.225], np.float32)
+
+
+def _reid_embed(crop: np.ndarray) -> np.ndarray:
+    """OSNet x0.25 (MSMT17) embedding of a person crop, L2-normalised. Runs on the gate's core with one thread."""
+    global _REID
+    if _REID is None:
+        import os, onnxruntime as ort
+        so = ort.SessionOptions(); so.intra_op_num_threads = 1; so.inter_op_num_threads = 1
+        _REID = ort.InferenceSession(os.environ["GATE_REID_MODEL"], so, providers=["CPUExecutionProvider"])
+    x = cv2.resize(crop, (128, 256), interpolation=cv2.INTER_LINEAR)[:, :, ::-1].astype(np.float32) / 255.0
+    x = ((x - _MEAN) / _STD).transpose(2, 0, 1)[None]
+    v = _REID.run(None, {"input": np.ascontiguousarray(x)})[0][0].astype(np.float32)
+    return v / max(1e-9, float(np.linalg.norm(v)))
+
+
 def signature(img: np.ndarray, box) -> Optional[np.ndarray]:
     """Upper-body and lower-body HSV histograms of the person box (cheap appearance signature)."""
     x1, y1, x2, y2 = [int(round(v)) for v in box]
     crop = img[max(0, y1):y2, max(0, x1):x2]
     if crop.shape[0] < 8 or crop.shape[1] < 4:
         return None
+    if __import__("os").environ.get("GATE_REID_MODEL"):   # GATE_REID_MODEL: person re-ID embedding
+        return _reid_embed(crop)
     hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
     h = hsv.shape[0]
     parts = []

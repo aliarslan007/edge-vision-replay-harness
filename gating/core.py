@@ -88,6 +88,8 @@ class Track:
 def sig_distance(a, b) -> float:
     """Bhattacharyya distance between two normalised histograms (0 = same, 1 = different)."""
     a, b = np.asarray(a, np.float32), np.asarray(b, np.float32)
+    if a.shape[0] == 512:                          # cosine distance for re-ID embeddings
+        return 1.0 - float(np.dot(a, b)) / max(1e-9, float(np.linalg.norm(a) * np.linalg.norm(b)))
     bc = float(np.sum(np.sqrt(np.clip(a, 0, None) * np.clip(b, 0, None))))
     bc /= max(1e-9, math.sqrt(float(a.sum()) * float(b.sum())) )
     return math.sqrt(max(0.0, 1.0 - bc))
