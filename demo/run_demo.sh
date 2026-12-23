@@ -69,7 +69,7 @@ cleanup() { [ "$STARTED_SERVER" = 1 ] && [ -n "${SERVER_PID:-}" ] && { echo "[de
 [ "${KEEP_SERVER:-0}" = 1 ] || trap cleanup EXIT
 
 # --- 2. gate settings (same as the lineage runs) -----------------------------------------------------------
-export GATE_ONNX="${GATE_ONNX:-models/yolo11n_320.onnx}" GATE_THREADS=1 GATE_MIN_HITS=2 GATE_VISIT_WINDOW=3 GATE_REID=0.4
+export GATE_ONNX="${GATE_ONNX:-models/yolo11n_320.onnx}" GATE_THREADS=1 GATE_MIN_HITS=2 GATE_VISIT_WINDOW=3 GATE_REID="${GATE_REID:-0.4}"
 export GATE_MIN_AREA="${GATE_MIN_AREA:-0.034}" PER_TRACK="${PER_TRACK:-1}" STUB_RECORDS="${STUB_RECORDS:-1}"
 
 # --- 3. harness ---------------------------------------------------------------------------------------------
