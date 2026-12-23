@@ -4,3 +4,9 @@ streams/
 __pycache__/
 *.pyc
 .DS_Store
+models/
+*.gguf
+*.onnx
+*.pth
+*.safetensors
+!results/p4/lora_adapter/adapter_model.safetensors

@@ -1,7 +1,7 @@
 # A2: Event-triggered VLM logging on a Raspberry Pi 5 
 Contents: [Layout](#repository-layout) · [Versions](#versions-and-hardware) · [Setup](#setup) ·
-[Run](#run-the-final-system) · [Reproduce](#reproduce-the-reported-results) · [Results](#results) ·
-[Reference](#reference-flags-and-settings) · [Data notes](#data-availability)
+[Run](#running-final-system) · [Results](#results) · [Reference](#reference-flags-and-settings) ·
+[Data and models (Drive)](#data-and-models-google-drive) · [Data notes](#data-availability)
 
 ---
 
@@ -18,11 +18,11 @@ demo/           run_demo.sh: one-command demo on the Pi (server + gate + VLM + d
 prompts/        prompt_v2.txt (final) and the answer-format variants tried in M3
 tools/m2/       Pi step runner (pi_step.sh: power + memory logging), lineage row, host resolution sweep
 tools/m3/       42-crop evaluator, grammars, LoRA merge, mixed-precision builder, duplicate diagnostics,
-                jitter test, patches as applied on the Pi, Kaggle grid + LoRA notebook;
-                tools/m3/reid/ = OSNet export + calibration
+                jitter test, Kaggle grid + LoRA notebook; tools/m3/reid/ = OSNet export + calibration;
+                tools/m3/patches/ = the code patches as applied on the Pi (already part of this code)
 tests/          synthetic-stream end-to-end tests with known answers (harness, gating, sinks, control, preview)
 results/        m2/ (M2 lineage + host sweep), m3/ (Pi runs, L18–L21 summary), m3_kaggle_patched/ (host grid + LoRA),
-                p4/ (first LoRA attempt)
+                p4/ (first LoRA attempt); every run folder is explained in results/README.md
 figures/        architecture diagram script, stage latency and queue plots
 A2_dataset.ipynb, a2_dataset_tools.zip   dataset pipeline: download, review, ground truth, compose test streams
 INTERFACES.md   harness contract: clocks, events, metric definitions
@@ -103,7 +103,8 @@ python3 tools/m3/reid/export_osnet.py     # downloads OSNet x0.25 MSMT17 weights
 ### 4. Streams
 `A2_dataset.ipynb` (tools in `a2_dataset_tools.zip`) downloads the source footage, builds the reviewed ground truth and
 composes the streams into `streams/`: `test_01`, `test_02`, `test_03`, `demo_01`, `crowded_01/02` and low-light `g2–g4`,
-each as `.frames.txt`/`.mp4` with `.gt.json`; attribute labels in `streams/labels.json`. `streams/` is not committed (size).
+each as `.frames.txt`/`.mp4` with `.gt.json`; attribute labels in `streams/labels.json`. `streams/` is not committed (size);
+the finished streams can be downloaded from the [Drive folder](#data-and-models-google-drive) instead.
 
 ## Running final system
 
@@ -167,7 +168,7 @@ tools/m2/pi_step.sh L4 taskset -c 0 python3 run_replay.py $S $G --gate-threshold
 | L17 | LoRA Q8_0 / Q8_0 | `GATE_VISIT_WINDOW=3 GATE_REID=0.4 GATE_MIN_AREA=0.034 PER_TRACK=1 STUB_RECORDS=1` |
 | L18 | LoRA mix_mixer8 / Q8_0 | L17 command |
 | L19, L20 | LoRA mix_mixer8 / Q8_0 | L17 with `GATE_REID=0.35 GATE_REID_WINDOW=60`; then `GATE_REID=0.3` |
-| **L21** | LoRA mix_mixer8 / Q8_0 | the [final config](#run-the-final-system) |
+| **L21** | LoRA mix_mixer8 / Q8_0 | the [final config](#running-final-system) |
 
 Other experiments:
 - **42 held-out crops** (accuracy, hallucination, decode time per model or answer format; 7 labelled test-split people,
@@ -274,6 +275,19 @@ different people.
 resize, JPEG) → `encode_prefill_ms` + `decode_ms` (llama-server timings) → `post_s`. `late_frames` must be 0; otherwise
 the harness was starved of CPU and that run's drop and time-to-post numbers are not valid. Definitions: `INTERFACES.md`.
 
+## Data and models (Google Drive)
+
+Files too large for the repo: https://drive.google.com/drive/folders/1h9MYBLaDuY48A48mP4FaL6ENeLyrtj3C
+
+| Item | Contents |
+|---|---|
+| `streams/` | composed test streams (frames / video + `.gt.json` ground truth, `labels.json`); copy to `streams/` in the repo |
+| `models/` | model files; copy to `models/` (detector, re-ID) or `~/a2/models/` (GGUFs) |
+| `index/`, `split.json` | dataset index and the train / dev / test split of people |
+| `review_results.csv`, `crowd_entries.csv` | manual review answers and crowd entry labels used to build the ground truth |
+| `handoff/`, `p1_out/`, `gating/` | dataset hand-off package, P1's outputs and gating package |
+| `a2_dataset_tools.zip` | the `a2data` dataset tools used by `A2_dataset.ipynb` |
+
 ## Data availability
 
 - **Full run folders** (`events.jsonl`, `metrics.json`, plots): baseline to L11, gate power runs, crowd, low-light and demo_01 runs.
@@ -281,5 +295,5 @@ the harness was starved of CPU and that run's drop and time-to-post numbers are 
 - **L18–L21**, the 4-stream doorway runs, the L21 crowd run and the mixed-precision crop scores: the raw run folders were
   kept only on the Raspberry Pi and were not copied off before the Pi was returned. Their summary results, recorded from
   each run's scoring output at the time, are in `results/m3/L18_L21_summary.md`. The code and commands to re-run them are complete.
-- Model weights, LoRA adapter weights and streams are not committed (size). LoRA config and training details:
+- Model weights, LoRA adapter weights and streams are not committed (size); streams and models are on the Drive folder above. LoRA config and training details:
   `results/m3_kaggle_patched/`; model hashes: `results/m3_kaggle_patched/model_hashes.json`.
